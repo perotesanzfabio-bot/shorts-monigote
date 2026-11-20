@@ -30,6 +30,7 @@ Sin GPU (Linux en la nube) añadir `--gl=swangle` y, si hace falta, `--browser-e
 - El cabecero de la cama tapaba la mesilla: el despertador está delante del cabecero.
 
 ## Reglas de contenido (del usuario)
+- Claude responde SIEMPRE en español al usuario (mensajes, resúmenes, preguntas y avisos).
 - Español. Voz de ElevenLabs (narrador "Martin Osborne").
 - Ganchos fuertes pero CIERTOS: nada de exagerar datos de salud (riesgo de desinformación médica en YouTube). La solución va al final.
 - 30–40 s, ~95–105 palabras, subtítulos grandes (Anton) con contorno, por encima del 80 % inferior de la pantalla.
