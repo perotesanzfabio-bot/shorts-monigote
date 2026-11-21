@@ -53,6 +53,22 @@ npx remotion still src/index.ts Despertar3 out/f.png --frame=600 --scale=0.5 --p
 npx remotion render src/index.ts Despertar3 out/short_despertar.mp4 --codec h264 --crf 18 --gl=swangle --browser-executable=/usr/bin/google-chrome
 ```
 
+## Tercer vídeo: "Tu metabolismo NO se ralentiza a los 30" (`src/metabolismo/`, composición `Metabolismo30`, 48,2 s)
+Guion (voz `public/voz_metabolismo.mp3`, 47,6 s):
+> ¿Engordas desde los 30 porque se te ha ralentizado el metabolismo? Te han mentido. En 2021, científicos de 29 países midieron cuántas calorías quemaban más de 6.600 personas, desde bebés hasta abuelos de 95 años. ¿El resultado? Quien más quema es un bebé de un año: un 50 % más que un adulto, kilo a kilo. Y entre los 20 y los 60… tu metabolismo apenas cambia. Entonces, ¿qué ha cambiado? Te mueves menos, pierdes músculo… y las cañas ya no son de vez en cuando. La buena noticia: eso sí lo puedes cambiar. Camina más, haz fuerza dos veces por semana… y deja de echarle la culpa a los 30.
+
+Fuente: Pontzer et al., *Science* 2021 (6.421 personas, 29 países, de 8 días a 95 años). OJO: la voz dice "más de 6.600"; el dato real es 6.421.
+- Planos: espejo + tarta del 30 (sello MITO) → mapa con 29 puntos y multitud (2D) → fila de edades 1–95 (laboratorio) → bebé y adulto con barras de calorías por kilo → inserto térmico → inserto de la curva → "¿qué ha cambiado?" en el espejo → sofá con iconos sofá/músculo/caña → buena noticia → camina + pesa (tarjetas) → golpe a la tarta.
+- `monigote.ts`: copia ampliada del de `despertar` (andar, pesa, caña, encogerse de hombros, golpe, barriga, abuelo con bastón y gafas, y `drawBaby`). El original no se toca.
+- `inserts.tsx`: insertos 2D siguiendo los STYLE.md de lemo-opuscar (`thermal-camera` y `dataviz`, licencia de docs que permite usarlos para hacer películas propias; no se copia su código). La "cámara térmica" codifica calorías por kilo, NO temperatura (se avisa en pantalla). La curva es un modelo aproximado por tramos del estudio (eje de edad en raíz cuadrada).
+- Audio: `mix_metabolismo.py` → `public/mix_metabolismo.wav`. Tiempos: `public/words_metabolismo.json` → `src/metabolismo/captions.json`.
+
+```bash
+npx remotion still src/index.ts Metabolismo30 out/f.png --frame=700 --scale=0.5 --props='{"dpr":0.5,"noaudio":true}' --gl=swangle --browser-executable=/usr/bin/google-chrome
+npx remotion render src/index.ts Metabolismo30 out/short_metabolismo.mp4 --codec h264 --crf 18 --scale=0.75 --gl=swangle --browser-executable=/usr/bin/google-chrome
+```
+- Render largo: hacerlo por trozos (`--frames=a-b --muted`), unir con `ffmpeg -f concat` y añadir el wav; las tareas en segundo plano se cortan a las 2 h.
+
 ## Notas de entorno (nube)
 - faster-whisper descarga el modelo de Hugging Face: el entorno `shorts-monigote` permite huggingface.co y sus CDN. Usar `HF_HUB_DISABLE_XET=1` y pasar el audio ya decodificado con ffmpeg (16 kHz mono float) porque PyAV falla con `metadata_errors`.
 - `pip install faster-whisper scipy` (no vienen instalados).
