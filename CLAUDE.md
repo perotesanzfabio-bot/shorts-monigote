@@ -75,3 +75,16 @@ npx remotion render src/index.ts Metabolismo30 out/short_metabolismo.mp4 --codec
 
 ## Más ideas aprobadas como candidatas
 Café de las 5 de la tarde (vida media 5–6 h) · habitación caliente (18–19 °C) · ducha caliente 1–2 h antes · jet lag social del domingo · siesta tardía · roncar y testosterona · grasa abdominal y aromatasa · el gimnasio y la testosterona · enjuague bucal y tensión · caminar 10 min tras comer · táper de plástico (con cautela) · luz de la mañana · deshidratación leve.
+
+## Quinto vídeo: "Le dieron el paraíso a unos ratones… y se extinguieron" (`src/universo25/`, composición `Universo25`, 69,6 s)
+Voz `public/voz_universo25.mp3` (67,9 s; lo ha decidido el usuario, más largo que los 30–40 s habituales). Hechos (Calhoun, "Universo 25", 1968–1973): 8 ratones, la población se duplicaba cada ~55 días, pico de ~2.200 hacia el día 560, sitio para 3.840, último nacimiento hacia el día 600; "los guapos" (*the beautiful ones*).
+- 20 planos (`SH` en `world.ts`): neón PARAÍSO → se apaga + EXTINGUIDOS → laboratorio 1968 (calendario, rótulo JOHN B. CALHOUN, planos) → travelling por la caja con iconos y checks → la mano suelta 8 ratones → crías con corazones → cuadrícula x2 hasta 600 (2D) → 2.200 + grieta y luz fría → la madre se va / el rey con corona agobiado → pantalla partida pelea/espejo (2D) → «LOS GUAPOS» y corazón tachado → DÍA 600 + gráfica que cae + caja vacía con polvo → periódico «¿EL FUTURO DE LA HUMANIDAD?» (2D) → se rasga, barra ESPACIO 2.200/3.840 → naturaleza vs. SIN SALIDA (2D) → sofá con móvil, el ratón niega y guiña, TÚ NO ERES UN RATÓN.
+- `monigote.ts`: copia ampliada de la de `stanford` + `drawMouse` (poses stand/walk/run/up/fight/groom/pose/eat/lie, corona, sudor, ratona con lazo, gris), `drawPup`, `drawHand`, brazos `plans` y `phone`.
+- `world.ts`: caja a escala de ratón (9x9, torres de malla con nidos, comedero, bebederos, túneles), laboratorio y salón. Ratones = planos con textura compartida por pose (`mouseTex`), siempre de cara a cámara.
+- `inserts.tsx`: insertos 2D con el mismo Pen. En los planos 2D no se monta el 3D (más rápido).
+- Audio: `mix_universo25.py` → `public/mix_universo25.wav`. Tiempos: `public/words_universo25.json` → `src/universo25/captions.json`.
+
+```bash
+npx remotion still src/index.ts Universo25 out/f.png --frame=980 --scale=0.5 --props='{"dpr":0.5,"noaudio":true}' --gl=swangle --browser-executable=/usr/bin/google-chrome
+```
+- Para muchas capturas, empaquetar una vez (`npx remotion bundle src/index.ts --out-dir=X`) y pasar `X` a `remotion still`: va mucho más rápido.
