@@ -69,6 +69,16 @@ npx remotion render src/index.ts Metabolismo30 out/short_metabolismo.mp4 --codec
 ```
 - Render largo: hacerlo por trozos (`--frames=a-b --muted`), unir con `ffmpeg -f concat` y añadir el wav; las tareas en segundo plano se cortan a las 2 h.
 
+## Cuarto vídeo: "El experimento más famoso de la psicología… estaba amañado" (`src/stanford/`, composición `Stanford71`, 44,6 s)
+Voz `public/voz_stanford.mp3` (43,9 s). Hechos: Stanford, agosto de 1971, 15 $/día, previsto 14 días y parado al 6.º; en 2018 (Le Texier; Ben Blum) salieron grabaciones: el "alcaide" pedía a los guardias ser duros, y el preso 8612 dijo que fingió la crisis para irse a estudiar. No se nombra a nadie en pantalla.
+- Planos: expediente con sello STANFORD 1971 + sello ¿AMAÑADO? → pasillo del sótano (cartel 15 $/DÍA, presos con bata y número a la izquierda, guardias con gafas y porra a la derecha) → calendario día 1–6 de 14 y puerta con CANCELADO → libro gigante LA LECCIÓN + sombra-monstruo → grabadora → flashback en B/N ("psst… ¡sé duro!") → preso que grita en B/N, guiña y saca el libro EXAMEN → la sombra se desinfla, lupa y ¿CÓMO?
+- `monigote.ts`: copia ampliada (uniforme de guardia, bata de preso, bata de laboratorio, porra, libro, lupa, guiño, grito, `drawShadow`). B/N con `filter: grayscale` sobre el canvas.
+- Audio: `mix_stanford.py` → `public/mix_stanford.wav`. Tiempos: `public/words_stanford.json` → `src/stanford/captions.json`.
+
+```bash
+npx remotion still src/index.ts Stanford71 out/f.png --frame=600 --scale=0.5 --props='{"dpr":0.5,"noaudio":true}' --gl=swangle --browser-executable=/usr/bin/google-chrome
+```
+
 ## Notas de entorno (nube)
 - faster-whisper descarga el modelo de Hugging Face: el entorno `shorts-monigote` permite huggingface.co y sus CDN. Usar `HF_HUB_DISABLE_XET=1` y pasar el audio ya decodificado con ffmpeg (16 kHz mono float) porque PyAV falla con `metadata_errors`.
 - `pip install faster-whisper scipy` (no vienen instalados).
