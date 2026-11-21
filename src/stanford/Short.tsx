@@ -21,7 +21,7 @@ import { GradeEffect, GRADES } from "../look/grade";
 export const STANFORD_FRAMES = TOTAL;
 const INKC = "#241726";
 const sm = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
-const props = () => getInputProps() as { skip?: string[]; nopost?: boolean; ms?: number; dpr?: number; noaudio?: boolean };
+const props = () => getInputProps() as { skip?: string[]; nopost?: boolean; ms?: number; dpr?: number; noaudio?: boolean; nocap?: boolean };
 const skip = (k: string) => (props().skip ?? []).includes(k);
 const BG: Record<string, string> = { desk: "#0b1228", hall: "#0e1430", cell: "#0e1430", study: "#141c3a" };
 
@@ -281,7 +281,7 @@ export const Stanford: React.FC = () => {
       <Whisper f={f} />
       <Scream f={f} />
       <Ending f={f} />
-      <Captions f={f} top={1270} />
+      {!props().nocap && <Captions f={f} top={1270} />}
     </AbsoluteFill>
   );
 };
