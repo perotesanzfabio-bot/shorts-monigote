@@ -261,7 +261,7 @@ export const FleeInsert: React.FC<{ f: number; T: Record<string, number>; fs: (s
       }
     });
     tag(g, "EN LA CAJA", x0 + W / 2, Y + 90, "#9cd2ff", 46, 0.04);
-    const st = f - fs(T.huir) + 2;
+    const st = f - fs(63.85);
     if (st >= 0) {
       const s = st < 4 ? 2.2 - 1.2 * (st / 4) : 1;
       g.save(); g.translate(x0 + W / 2, Y + 480); g.rotate(-0.12); g.scale(s, s); g.globalAlpha = Math.min(1, st / 3);

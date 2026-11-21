@@ -24,21 +24,21 @@ export const T = {
   mete: 20.54, ocho: 21.34, ratones5: 21.6,
   principio: 23.08, genial: 23.94, casi: 25.02, cria: 25.6, muere: 25.9,
   poblacion: 26.86, duplica: 27.36, meses: 28.22, pero: 28.56,
-  llegar: 29.66, dosmil: 29.96, algo: 31.54, rompe: 32.18,
+  llegar: 29.66, dosmil: 29.96, algo: 31.54, rompe: 32.62,
   madres: 33.5, abandonan: 33.72, crias: 34.46, machos: 35.44, dominantes: 35.72, desbordados: 36.4,
   peleando: 38.06, otros: 39.02, acicalandose: 39.78,
-  calhoun2: 40.98, guapos: 42.3, limpios: 43.18, perfectos: 44.0, sin2: 45.28, interes: 45.64, aparearse: 46.16,
+  calhoun2: 40.98, guapos: 42.3, limpios: 43.18, perfectos: 44.0, sin2: 45.28, interes: 45.64, aparearse: 46.7,
   ultimo: 47.28, nace: 47.78, seiscientos: 48.28, colonia: 49.56, desaparece: 49.88,
   decadas: 51.16, profecia: 52.38, esto: 53.28, humanidad: 54.36,
   curioso: 55.52, caja14: 56.54, doble: 57.78, nofue: 58.04, espacio: 59.16,
   naturaleza: 60.26, pierde: 61.24, va: 61.94, aqui: 62.92, huir: 63.6,
-  compartirlo: 64.76, recuerda: 65.78, tu: 66.62, raton: 67.2, end: 67.9,
+  compartirlo: 64.76, recuerda: 65.78, tu: 66.62, raton: 67.6, end: 67.9,
 };
 export const TOTAL = fs(69.6);
 
 export type ShotId = "neon" | "off" | "cal" | "plans" | "in1" | "in2" | "drop" | "happy" | "grid" | "crack" | "mother" | "king" | "split1" | "guapo1" | "guapo2" | "day600" | "news" | "space" | "split2" | "sofa";
 const SH: [ShotId, number][] = [["neon", 0], ["off", 2.0], ["cal", 4.4], ["plans", 9.2], ["in1", 11.5], ["in2", 16.0], ["drop", 20.4], ["happy", 22.8], ["grid", 26.6],
-  ["crack", 29.4], ["mother", 33.2], ["king", 35.2], ["split1", 37.2], ["guapo1", 40.8], ["guapo2", 44.5], ["day600", 47.1], ["news", 50.8], ["space", 55.2], ["split2", 59.9], ["sofa", 64.1]];
+  ["crack", 29.4], ["mother", 33.2], ["king", 35.2], ["split1", 37.2], ["guapo1", 40.8], ["guapo2", 44.5], ["day600", 47.25], ["news", 50.8], ["space", 55.2], ["split2", 59.9], ["sofa", 64.1]];
 export const SHOTS = SH.map(([id, t], i) => ({ id, a: fs(t), b: i + 1 < SH.length ? fs(SH[i + 1][1]) : TOTAL }));
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 export type SetId = "box" | "lab" | "room" | "none";
@@ -65,7 +65,7 @@ export const camAt = (id: ShotId, f: number): Cam => {
   const C = (pos: THREE.Vector3, look: THREE.Vector3, fov: number, roll = 0, cInf = 9, focus?: number): Cam => ({ pos, look, fov, roll, cInf, focus: focus ?? pos.distanceTo(look) });
   switch (id) {
     case "neon": return C(V(0, 6.2 - 0.4 * e, 11.5 - 1.2 * e), V(0, 1.2, -1.0), 38, 1.5 * deg, 10);
-    case "off": return C(V(0, 5.8 - 0.3 * e, 10.3 - 1.0 * e), V(0, 1.2, -1.0), 38, 1.5 * deg + kick(f, fs(T.extinguieron) + 2, 0.03), 10);
+    case "off": return C(V(0, 5.8 - 0.3 * e, 10.3 - 1.0 * e), V(0, 1.2, -1.0), 38, 1.5 * deg + kick(f, fs(3.75), 0.03), 10);
     case "cal": {
       const k = sm((f - fs(T.cientifico) + 12) / 30);
       const pos = LV(V(-1.05, 1.6, -1.1), V(0.1, 1.45, 1.3), k), look = LV(V(-1.15, 1.58, -2.2), V(0.1, 1.15, -1.25), k);

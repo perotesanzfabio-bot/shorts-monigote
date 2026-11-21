@@ -175,67 +175,65 @@ for t in np.arange(55.3, 64.0, 60 / 100): add(mus, tick(0.04), t)
 # 10) final cálido
 arp(64.1, 68.0, [C, F, [59, 62, 67], C], 92, mb, 12, 0.8)
 pad([48, 55, 60, 64], 64.1, 3.2, 0.06)
-pad([48, 55, 60, 64, 67, 72], 67.25, 2.3, 0.1)
-add(mus, P(bell(mf(72), 1.6, 0.08), bell(mf(76), 1.6, 0.06), bell(mf(79), 1.6, 0.05)), 67.25)
+pad([48, 55, 60, 64, 67, 72], 67.6, 2.0, 0.1)
+add(mus, P(bell(mf(72), 1.6, 0.08), bell(mf(76), 1.6, 0.06), bell(mf(79), 1.6, 0.05)), 67.6)
 mus = lp(mus, 0.32)
 w8 = int(0.08 * SR)
 venv = np.convolve(np.abs(v), np.ones(w8) / w8, mode='same')
-duck = 1 - 0.55 * np.clip(venv / 0.03, 0, 1)
+duck = 1 - 0.65 * np.clip(venv / 0.03, 0, 1)
 w12 = int(0.12 * SR); mus *= np.convolve(duck, np.ones(w12) / w12, mode='same')
 
 # ---------------- efectos ----------------
+# (revisado con earshot + Whisper: nada fuerte encima de las palabras; los barridos llegan a tope JUSTO en el corte)
+acc = np.zeros(N)   # acentos de corte: NO se agachan con la voz
+def cutfx(t, d=0.4, g=0.2, hit=0.12):
+    add(sfx, whoosh(d, g), t - d / 2)
+    if hit: add(acc, P(thump(hit * 2.2), kick(hit * 1.2), hat(hit * 0.5), click(hit * 0.6)), t - 0.004)
+for t in [4.4, 11.5, 20.4, 26.6, 33.2, 40.8, 47.25, 64.1]: cutfx(t)
+for t in [2.0, 9.2, 16.0, 22.8, 29.4, 35.2, 37.2, 44.5, 59.9]: cutfx(t, 0.3, 0.12, 0.1)   # cortes que no tenían nada
 add(sfx, buzz(2.6, 0.02), 0.0)                                             # zumbido del neón
-for t in [2.55, 2.68, 2.8, 2.9]: add(sfx, P(buzz(0.06, 0.08), click(0.1)), t)   # parpadeo
-add(sfx, powerdown(0.2, 0.7), 2.97)                                        # se apaga
-add(sfx, P(thump(0.7), kick(0.5), crash(0.15)), 3.07)                      # sello EXTINGUIDOS
-add(sfx, whoosh(0.5, 0.2), 4.3)
-add(sfx, P(pencil(0.15, 0.05), thump(0.15)), 4.5)                          # calendario
-add(sfx, whoosh(0.4, 0.15), 8.6)                                           # rótulo
-add(sfx, P(paper(0.4, 0.08)), 9.25)                                        # planos
-add(sfx, whoosh(0.5, 0.2), 11.45)
-for t in [14.24, 16.06, 17.46, 18.78]: add(sfx, P(pop(0.12, 500), np.pad(bell(1568, 0.4, 0.07), (int(0.2 * SR), 0))), t)   # iconos + check
-add(sfx, whoosh(0.4, 0.2), 20.4)
-for i in range(8): add(sfx, P(squeak(0.05, 2400 + 150 * i), np.pad(pop(0.14, 300 + 40 * i), (int(0.2 * SR), 0))), 20.62 + i * 0.2)   # 8 ratones
-for t in [23.2, 23.9, 24.5, 25.3]: add(sfx, squeak(0.035, 3000), t)        # juegan
-add(sfx, sparkle(0.05), 25.0)                                              # corazones
-add(sfx, whoosh(0.3, 0.15), 26.6)
-for i, t in enumerate([26.7, 27.05, 27.4, 27.75, 28.1, 28.45, 28.8]): add(sfx, P(pop(0.1, 500 + 80 * i), tick(0.06)), t)   # x2
-for i in range(16): add(sfx, tick(0.04), 29.5 + i * 0.09)                  # contador
-add(sfx, P(glass(0.4), thump(0.5), kick(0.3)), 32.18)                      # ¡cristal roto!
-add(sfx, whoosh(0.4, 0.15), 33.2)
-add(sfx, P(squeak(0.03, 1800)), 34.6)                                      # cría sola
-for i in range(10): add(sfx, squeak(0.025, 2000 + 200 * (i % 4)), 35.4 + i * 0.17)   # agobio
-for i in range(int(3.3 * 5)): add(sfx, punch(0.12 if i % 2 else 0.08), 37.3 + i * 0.2)   # peleas
-for t in [39.1, 39.6, 40.1]: add(sfx, P(pencil(0.15, 0.04)), t)            # peine
-add(sfx, sparkle(0.07), 39.3)
-add(sfx, whoosh(0.4, 0.15), 40.8)
-add(sfx, P(pop(0.15), sparkle(0.06)), 42.3)                                # LOS GUAPOS
-add(sfx, sparkle(0.05), 43.2); add(sfx, sparkle(0.05), 44.0)
-for t in [45.0, 45.3, 45.6]: add(sfx, pop(0.06, 900), t)                   # ojitos
-add(sfx, P(heartbreak(0.14), thump(0.3)), 46.16)                           # corazón tachado
-add(sfx, whoosh(0.4, 0.15), 47.1)
-for i in range(12): add(sfx, P(paper(0.08, 0.05)), 47.15 + i * 0.09)        # hojas del calendario
-add(sfx, P(pop(0.12, 1200), squeak(0.03, 3200)), 47.78)                    # nace
-add(sfx, P(thump(0.3)), 48.28)
-add(sfx, wind(3.2, 0.14), 49.0)                                            # viento vacío
-add(sfx, P(lp(crash(0.12), 0.2)), 50.2)
-add(sfx, P(whoosh(0.6, 0.25), paper(0.7, 0.14)), 50.8)                     # periódico girando
-add(sfx, P(paper(0.3, 0.1), thump(0.25)), 51.55)
-add(sfx, tear(0.3, 0.45), 55.2)                                            # se rompe el periódico
-add(sfx, P(whoosh(0.3, 0.12), pop(0.1)), 56.5)                             # barra
-add(sfx, P(sparkle(0.05)), 57.8)
-for i in range(6): add(sfx, punch(0.08), 60.3 + i * 0.17)                  # pelea en el campo
-add(sfx, whistle(0.05, 0.5), 61.8)                                         # se va tan tranquilo
-for i in range(6): add(sfx, tick(0.05), 62.95 + i * 0.08)                  # corre
-add(sfx, P(boing(0.25), thump(0.4)), 63.45)                                # ¡choca!
-add(sfx, P(thump(0.5), kick(0.3)), 63.62)                                  # SIN SALIDA
-add(sfx, whoosh(0.4, 0.15), 64.1)
-add(sfx, P(whoosh(0.4, 0.2)), 65.7)                                        # el móvil
-add(sfx, squeak(0.05, 2600), 66.0)
-for t in [66.35, 66.6, 66.85]: add(sfx, pop(0.04, 700), t)                 # niega
-add(sfx, P(sparkle(0.08), bell(2093, 0.5, 0.06)), 67.15)                   # guiño
+for t in [2.55, 2.68, 2.8, 2.9]: add(sfx, P(buzz(0.06, 0.06), click(0.08)), t)   # parpadeo
+add(sfx, lp(powerdown(0.12, 0.7), 0.15), 2.97)                             # se apaga (grave, no tapa la voz)
+add(sfx, P(thump(0.7), kick(0.5), crash(0.15)), 3.75)                      # sello EXTINGUIDOS (tras la palabra)
+add(sfx, P(pencil(0.15, 0.04), thump(0.12)), 4.45)                         # calendario
+add(sfx, whoosh(0.4, 0.12), 8.45)                                          # rótulo
+add(sfx, P(paper(0.4, 0.06)), 9.25)                                        # planos
+for t in [14.24, 16.06, 17.46, 18.78]: add(sfx, P(pop(0.06, 500), np.pad(bell(1568, 0.4, 0.035), (int(0.2 * SR), 0))), t)   # iconos + check
+for i in range(8): add(sfx, P(squeak(0.04, 2400 + 150 * i), np.pad(pop(0.1, 300 + 40 * i), (int(0.2 * SR), 0))), 20.62 + i * 0.2)   # 8 ratones
+for t in [23.2, 24.5]: add(sfx, squeak(0.025, 3000), t)                    # juegan
+add(sfx, sparkle(0.04), 25.0)                                              # corazones
+for i, t in enumerate([26.7, 27.05, 27.4, 27.75, 28.1, 28.45, 28.8]): add(sfx, P(pop(0.07, 500 + 80 * i), tick(0.04)), t)   # x2
+for i in range(16): add(sfx, tick(0.03), 29.5 + i * 0.09)                  # contador
+add(sfx, P(glass(0.4), thump(0.5), kick(0.3)), 32.62)                      # ¡cristal roto! (justo después de "rompe")
+add(sfx, P(squeak(0.025, 1800)), 35.0)                                     # cría sola
+for i in range(6): add(sfx, squeak(0.02, 2000 + 200 * (i % 4)), 35.3 + i * 0.25)   # agobio
+for t in [38.45, 38.62, 38.8]: add(sfx, punch(0.14), t)                    # peleas, en el hueco tras "peleando"
+for i in range(4): add(sfx, lp(thump(0.06), 0.1), 37.5 + i * 0.22)         # golpes sordos (sin agudos) bajo la voz
+for t in [39.1, 39.6, 40.1]: add(sfx, P(pencil(0.15, 0.025)), t)           # peine
+add(sfx, sparkle(0.04), 40.55)
+add(sfx, P(pop(0.12), sparkle(0.04)), 42.2)                                # LOS GUAPOS
+for t in [45.0, 45.3]: add(sfx, pop(0.04, 900), t)                         # ojitos
+add(sfx, P(heartbreak(0.14), thump(0.3)), 46.7)                            # corazón tachado (tras "aparearse")
+for i in range(12): add(sfx, P(paper(0.08, 0.035)), 47.15 + i * 0.09)       # hojas del calendario
+add(sfx, P(pop(0.08, 1200)), 47.78)                                        # nace
+add(sfx, wind(3.2, 0.12), 49.0)                                            # viento vacío
+add(sfx, P(lp(crash(0.1), 0.2)), 50.5)
+add(sfx, P(whoosh(0.5, 0.25), paper(0.7, 0.12)), 50.55)                    # periódico girando (a tope en el corte)
+add(sfx, P(thump(0.15)), 50.8)
+add(sfx, P(paper(0.3, 0.06), thump(0.2)), 51.55)
+add(sfx, tear(0.3, 0.45), 55.12)                                           # se rompe el periódico
+add(sfx, P(whoosh(0.3, 0.08), pop(0.06)), 56.45)                           # barra
+for t in [60.3, 60.6, 60.9, 61.2]: add(sfx, lp(thump(0.07), 0.1), t)       # pelea en el campo, sorda
+add(sfx, whistle(0.05, 0.45), 62.38)                                       # se va tan tranquilo (hueco antes de "aquí")
+add(sfx, P(lp(boing(0.14), 0.3), lp(thump(0.35), 0.15)), 63.45)            # ¡choca! (grave)
+add(sfx, P(thump(0.5), kick(0.3)), 63.85)                                  # SIN SALIDA (tras "huir")
+add(sfx, P(whoosh(0.4, 0.18)), 65.5)                                       # el móvil
+add(sfx, squeak(0.03, 2600), 66.0)
+add(sfx, P(sparkle(0.08), bell(2093, 0.5, 0.06)), 67.62)                   # guiño (tras "ratón")
+# la voz también agacha los efectos (menos que la música)
+sfx *= np.convolve(1 - 0.45 * np.clip(venv / 0.03, 0, 1), np.ones(w12) / w12, mode='same')
 
-mix = v + mus * 0.9 + sfx * 0.8
+mix = v + mus * 0.9 + sfx * 0.8 + acc * 0.8
 mix = np.tanh(mix * 1.1) / 1.1
 mix[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))
 st = np.stack([mix, mix], 1)

@@ -116,7 +116,7 @@ const Counter: React.FC<{ n: number; k: number; top?: number; label?: string; re
 /** plano 2: EXTINGUIDOS */
 const Extinct: React.FC<{ f: number }> = ({ f }) => (shotAt(f).id !== "off" ? null : <>
   {f >= fs(T.extinguieron) && <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(5,8,20,0.7) 100%)" }} />}
-  <Stamp txt="EXTINGUIDOS" age={f - fs(T.extinguieron) - 2} top={520} size={140} />
+  <Stamp txt="EXTINGUIDOS" age={f - fs(3.75)} top={520} size={140} />
 </>);
 
 /** plano 3: 1968 y rótulo del científico */
