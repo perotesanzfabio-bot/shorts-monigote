@@ -55,3 +55,19 @@ Fuente: Yang W. y Yang L., «Spontaneous pharyngeal perforation… after a stifl
 ---
 
 Descripción de cada vídeo: incluir «Contenido divulgativo, no es consejo médico».
+
+---
+
+## 4. ¿Qué es el efecto Ben Franklin?
+
+Gancho (fórmula «La pregunta» + caso con nombre): hookscore 55/100. La alternativa «¿Quieres caerle bien a alguien que no te soporta? No le hagas un favor. Pídeselo.» sacó 43/100.
+
+| Tiempo | Voz | EN PANTALLA |
+|---|---|---|
+| 0–6 s | ¿Por qué alguien que no te soporta empieza a caerte bien… justo después de pedirle un favor? Es el efecto Ben Franklin. | Dos stickman de espaldas, cada uno en un extremo de la línea. Uno se gira y extiende la mano (acento rojo en la mano). Rótulo «EFECTO BEN FRANKLIN». |
+| 6–20 s | Hace casi 300 años, Franklin tenía un rival en la asamblea que no le dirigía la palabra. En vez de hacerle la pelota, le pidió prestado un libro muy raro. Se lo devolvió con una nota de gracias… y aquel hombre empezó a hablarle con amabilidad. Acabaron siendo amigos. | Stickman con peluca (Franklin) y el rival con los brazos cruzados. Un libro rojo pasa de mano en mano por la línea, y vuelve con una notita. Los dos acaban dándose la mano: un solo trazo (regla del estilo). |
+| 20–30 s | ¿Por qué? Porque tu cerebro piensa: «si le he ayudado… será que me cae bien». Un experimento de 1969 encontró lo mismo. | Cabeza del rival en grande con un bocadillo de pensamiento: «¿le ayudé? → me cae bien» (flecha roja). Etiqueta «1969». |
+| 30–36 s | Eso sí: un favor pequeño. Mándaselo a quien te cae mal. | El stickman pide un lápiz (pequeño) ✓ y un sofá (enorme) ✗. Mano que señala al espectador. |
+
+Palabras: ~95 · Duración estimada: ~36 s.
+Fuentes: Benjamin Franklin, *Autobiografía* (el episodio del libro con un miembro de la Asamblea de Pensilvania); Jecker J. y Landy D., «Liking a person as a function of doing him a favour», *Human Relations* 22 (1969). Ojo: el efecto existe pero es modesto; no prometer que «siempre funciona».
