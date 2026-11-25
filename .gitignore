@@ -3,3 +3,4 @@ out/*.png
 out/*.jpg
 out/*.log
 tools/earshot/
+tools/whisperx/
