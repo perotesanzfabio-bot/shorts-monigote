@@ -4,11 +4,13 @@ import { CervezasTest, TEST_FRAMES } from "./test/Short";
 import { Despertar, DESPERTAR_FRAMES } from "./despertar/Short";
 import { Metabolismo, METABOLISMO_FRAMES } from "./metabolismo/Short";
 import { Universo25, UNIVERSO_FRAMES } from "./universo25/Short";
+import { MitoTest, MITO_FRAMES } from "./mito/Short";
 export const Root: React.FC = () => (
   <>
     <Composition id="CervezasTest" component={CervezasTest} durationInFrames={TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Despertar3" component={Despertar} durationInFrames={DESPERTAR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Metabolismo30" component={Metabolismo} durationInFrames={METABOLISMO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Universo25" component={Universo25} durationInFrames={UNIVERSO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MitoTest" component={MitoTest} durationInFrames={MITO_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
