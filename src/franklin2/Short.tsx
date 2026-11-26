@@ -11,6 +11,8 @@ import { Intro, INTRO_FRAMES } from "./Intro";
 export const FRANKLIN2_FRAMES = 1470 + 54;
 const FPS = 30;
 const fs = (s: number) => Math.round(s * FPS);
+// zona segura TikTok/Shorts: arriba la barra «Siguiendo/Para ti», abajo usuario y descripción, a la derecha los iconos
+const SAFE = { top: 250, caps: 1110, band: 1290 };
 const props = () => getInputProps() as { noaudio?: boolean; nocap?: boolean };
 const cl = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => { const t = cl(x); return t * t * (3 - 2 * t); };
@@ -61,6 +63,7 @@ const Note: React.FC<{ txt: string; a: number; b: number; top: number; left?: nu
   const f = useCurrentFrame(), t = f / FPS;
   if (t < a || t >= b) return null;
   const k = back((t - a) / 0.3);
+  top = Math.max(top, SAFE.top); left = Math.min(left, 820);
   return (
     <div style={{ position: "absolute", top, left, transform: `translate(-50%,0) rotate(${rot}deg) scale(${k})`, fontFamily: "Caveat", fontWeight: 700, fontSize: size, color, whiteSpace: "pre", textAlign: "center", lineHeight: 1.0,
       textShadow: OUT }}>{txt}</div>
@@ -90,9 +93,9 @@ const Captions: React.FC = () => {
   if (!C) return null;
   const k = back((f - C.a) / 5);
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 1500, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 22px", transform: `scale(${0.85 + 0.15 * k})` }}>
+    <div style={{ position: "absolute", left: 50, right: 150, top: SAFE.caps, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 22px", transform: `scale(${0.85 + 0.15 * k})` }}>
       {C.words.map((w, i) => (
-        <span key={i} style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 84, lineHeight: 1.1, color: w.hot ? "#ffd23f" : "#ffffff", textShadow: OUT }}>{w.w}</span>
+        <span key={i} style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 78, lineHeight: 1.1, color: w.hot ? "#ffd23f" : "#ffffff", textShadow: OUT }}>{w.w}</span>
       ))}
     </div>
   );
@@ -114,14 +117,14 @@ export const Franklin2: React.FC = () => {
       <Note txt={"un libro\nmuy raro"} a={19.7} b={21.4} top={160} left={700} rot={4} />
       <Note txt={"¡GRACIAS!"} a={22.9} b={24.0} top={200} left={560} />
       <Qs a={29.95} b={31.2} />
-      <Note txt={"«si le ayudé…\n¡será que me cae bien!»"} a={34.9} b={37.4} top={1230} size={80} />
+      <Note txt={"«si le ayudé…\n¡será que me cae bien!»"} a={34.9} b={37.4} top={930} size={80} />
       <Note txt={"1969"} a={38.3} b={42.3} top={90} left={760} size={170} rot={-6} />
       <Note txt={"Jecker y Landy"} a={38.8} b={42.3} top={280} left={760} size={64} rot={-4} />
       <Stamp kind="ok" at={44.2} until={46.0} x={270} y={420} r={90} />
       <Stamp kind="x" at={45.2} until={46.0} x={810} y={420} r={90} />
       {/* franja de título fija */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1745, height: 175, background: "rgba(14,40,24,0.82)", display: "flex", alignItems: "center", justifyContent: "center",
-        fontFamily: "Montserrat", fontWeight: 800, fontSize: 78, color: "#ffffff", letterSpacing: 1, whiteSpace: "nowrap", textShadow: "0 4px 0 #000" }}>EFECTO BEN FRANKLIN</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: SAFE.band, height: 118, background: "rgba(14,40,24,0.82)", display: "flex", alignItems: "center", justifyContent: "center", paddingRight: 110,
+        fontFamily: "Montserrat", fontWeight: 800, fontSize: 66, color: "#ffffff", letterSpacing: 1, whiteSpace: "nowrap", textShadow: "0 4px 0 #000" }}>EFECTO BEN FRANKLIN</div>
       {!props().nocap && <Captions />}
       </Sequence>
       {!props().noaudio && <Audio src={staticFile("mix_franklin2.wav")} />}

@@ -90,7 +90,7 @@ export const Intro: React.FC<{ tiles?: Tile[]; caption?: [string, string, string
           </div>) : null)}
         <Grid tiles={tiles} />
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1540, textAlign: "center", transform: `scale(${0.85 + 0.15 * k2})`,
+      <div style={{ position: "absolute", left: 0, right: 100, top: 1110, textAlign: "center", transform: `scale(${0.85 + 0.15 * k2})`,
         fontFamily: "Montserrat", fontWeight: 800, fontSize: 86, lineHeight: 1.1, color: "#fff", textShadow: OUT }}>
         <span style={{ color: "#ffd23f" }}>{caption[0]}</span>{caption[1]}<br />{caption[2]}
       </div>

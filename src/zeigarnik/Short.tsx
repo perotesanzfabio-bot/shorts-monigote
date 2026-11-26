@@ -14,6 +14,8 @@ const TILES: Tile[] = TILES_FRANKLIN.map((t) => t.label === "ZEIGARNIK" ? TILES_
 TILES[0] = { label: "ZEIGARNIK", bg: "#2f63b5", img: "zeigarnik/02.png", imgW: 700, imgX: -60, imgY: -50 };
 const FPS = 30;
 const fs = (s: number) => Math.round(s * FPS);
+// zona segura TikTok/Shorts: arriba la barra «Siguiendo/Para ti», abajo usuario y descripción, a la derecha los iconos
+const SAFE = { top: 250, caps: 1110, band: 1290 };
 const props = () => getInputProps() as { noaudio?: boolean; nocap?: boolean };
 const cl = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => { const t = cl(x); return t * t * (3 - 2 * t); };
@@ -60,6 +62,7 @@ const Note: React.FC<{ txt: string; a: number; b: number; top: number; left?: nu
   const f = useCurrentFrame(), t = f / FPS;
   if (t < a || t >= b) return null;
   const k = back((t - a) / 0.3);
+  top = Math.max(top, SAFE.top); left = Math.min(left, 820);
   return (
     <div style={{ position: "absolute", top, left, transform: `translate(-50%,0) rotate(${rot}deg) scale(${k})`, fontFamily: "Caveat", fontWeight: 700, fontSize: size, color, whiteSpace: "pre", textAlign: "center", lineHeight: 1.0,
       textShadow: OUT }}>{txt}</div>
@@ -89,9 +92,9 @@ const Captions: React.FC = () => {
   if (!C) return null;
   const k = back((f - C.a) / 5);
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 1500, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 22px", transform: `scale(${0.85 + 0.15 * k})` }}>
+    <div style={{ position: "absolute", left: 50, right: 150, top: SAFE.caps, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 22px", transform: `scale(${0.85 + 0.15 * k})` }}>
       {C.words.map((w, i) => (
-        <span key={i} style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 84, lineHeight: 1.1, color: w.hot ? "#ffd23f" : "#ffffff", textShadow: OUT }}>{w.w}</span>
+        <span key={i} style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 78, lineHeight: 1.1, color: w.hot ? "#ffd23f" : "#ffffff", textShadow: OUT }}>{w.w}</span>
       ))}
     </div>
   );
@@ -115,8 +118,8 @@ export const Zeigarnik: React.FC = () => {
       <Note txt={"«no siempre se repite»"} a={35.4} b={38.1} top={120} size={78} />
       <Note txt={"¿Y tú?"} a={38.3} b={43.0} top={130} size={140} rot={-5} />
       {/* franja de título fija */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1745, height: 175, background: "rgba(14,40,24,0.82)", display: "flex", alignItems: "center", justifyContent: "center",
-        fontFamily: "Montserrat", fontWeight: 800, fontSize: 78, color: "#ffffff", letterSpacing: 1, whiteSpace: "nowrap", textShadow: "0 4px 0 #000" }}>EFECTO ZEIGARNIK</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: SAFE.band, height: 118, background: "rgba(14,40,24,0.82)", display: "flex", alignItems: "center", justifyContent: "center", paddingRight: 110,
+        fontFamily: "Montserrat", fontWeight: 800, fontSize: 66, color: "#ffffff", letterSpacing: 1, whiteSpace: "nowrap", textShadow: "0 4px 0 #000" }}>EFECTO ZEIGARNIK</div>
       {!props().nocap && <Captions />}
       </Sequence>
       {!props().noaudio && <Audio src={staticFile("mix_zeigarnik.wav")} />}
