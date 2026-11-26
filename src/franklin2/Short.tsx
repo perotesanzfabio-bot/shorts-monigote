@@ -6,8 +6,9 @@ import { AbsoluteFill, Audio, getInputProps, Img, interpolate, OffthreadVideo, S
 import "@fontsource/montserrat/800.css";
 import "@fontsource/caveat/700.css";
 import CAPS from "../franklin/captions.json";
+import { Intro, INTRO_FRAMES } from "./Intro";
 
-export const FRANKLIN2_FRAMES = 1470;
+export const FRANKLIN2_FRAMES = 1470 + 54;
 const FPS = 30;
 const fs = (s: number) => Math.round(s * FPS);
 const props = () => getInputProps() as { noaudio?: boolean; nocap?: boolean };
@@ -100,6 +101,8 @@ const Captions: React.FC = () => {
 export const Franklin2: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
+      <Sequence durationInFrames={INTRO_FRAMES}><Intro /></Sequence>
+      <Sequence from={INTRO_FRAMES}>
       {SHOTS.map((s, i) => (
         <Sequence key={i} from={fs(s.a)} durationInFrames={fs(s.b) - fs(s.a)}>
           <ShotView s={s} />
@@ -120,7 +123,8 @@ export const Franklin2: React.FC = () => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 1745, height: 175, background: "rgba(14,40,24,0.82)", display: "flex", alignItems: "center", justifyContent: "center",
         fontFamily: "Montserrat", fontWeight: 800, fontSize: 78, color: "#ffffff", letterSpacing: 1, whiteSpace: "nowrap", textShadow: "0 4px 0 #000" }}>EFECTO BEN FRANKLIN</div>
       {!props().nocap && <Captions />}
-      {!props().noaudio && <Audio src={staticFile("mix_franklin.wav")} />}
+      </Sequence>
+      {!props().noaudio && <Audio src={staticFile("mix_franklin2.wav")} />}
     </AbsoluteFill>
   );
 };
