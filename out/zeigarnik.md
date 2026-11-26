@@ -1,69 +1,66 @@
 # Vídeo 2 de la serie: ¿Qué es el efecto Zeigarnik?
 
-## 1. Guion (para ElevenLabs, voz Martin Osborne) — ~95 palabras, ~38 s
+## 1. Guion (versión final) — ~95 palabras, ~38 s
 
-> ¿Por qué tu cerebro recuerda lo que dejas a medias casi el doble que lo que terminas? Es el efecto Zeigarnik.
-> Berlín, años 20. En un café, un camarero se acordaba de todos los pedidos sin apuntar nada… pero en cuanto la mesa pagaba, los olvidaba por completo.
-> Una psicóloga, Bluma Zeigarnik, lo llevó al laboratorio: interrumpía a la gente a mitad de unas tareas. Y recordaban las que dejaron a medias casi el doble que las terminadas.
-> Tu cerebro deja una pestaña abierta hasta que acabas.
-> El truco: si te cuesta empezar algo, empieza solo dos minutos.
-> Mándaselo a quien lo deja todo a medias.
+> ¿Por qué no puedes olvidar esa conversación que se quedó a medias?
+> Una psicóloga, Bluma Zeigarnik, pidió a varias personas tareas muy sencillas. A unas las dejó terminar. A otras las interrumpía justo antes de acabar.
+> Después les preguntó qué tareas recordaban.
+> Y recordaban mejor las que habían dejado sin terminar.
+> Es el efecto Zeigarnik.
+> Por eso vuelve a tu cabeza ese mensaje que nunca tuvo respuesta: tu cerebro sigue buscándole un final.
+> No todos los estudios lo han repetido igual… pero dime: ¿qué cosa que dejaste a medias todavía no puedes olvidar?
 
-Gancho (fórmula «La pregunta»): hookscore 52/100 sobre su traducción (el mejor de 5 probados).
-Fuentes: Zeigarnik B., «Das Behalten erledigter und unerledigter Handlungen», *Psychologische Forschung* 9 (1927) — las tareas interrumpidas se recordaron unas 1,9 veces más. La anécdota del camarero la cuenta la tradición del grupo de Kurt Lewin, su profesor. Ojo: hay réplicas con resultados mixtos; el truco de «empezar dos minutos» se presenta como truco, no como dato.
-
-Sube la voz como `public/voz_zeigarnik.mp3`.
+Fuente: Zeigarnik B., *Psychologische Forschung* 9 (1927). Réplicas posteriores con resultados mixtos (por eso el aviso).
+Voz: ElevenLabs, Martin Osborne → `public/voz_zeigarnik.mp3`.
 
 ---
 
-## 2. Imágenes para ChatGPT (súbelas a `public/zeigarnik/` como 01.png, 02.png…)
+## 2. Imágenes para ChatGPT → `public/zeigarnik/01.png` … `12.png`
 
 ### MENSAJE INICIAL (pegar una vez, en un chat nuevo)
 
-> Vamos a hacer 14 ilustraciones para un vídeo vertical de YouTube Shorts. Todas en formato VERTICAL 2:3 (1024x1536), mismo estilo y mismos personajes en todas.
+> Vamos a hacer 12 ilustraciones para un vídeo vertical de YouTube Shorts. Todas en formato VERTICAL 2:3 (1024x1536), mismo estilo y mismos personajes en todas.
 >
-> ESTILO: cartoon de cómic con contornos negros gruesos, colores planos y mate, poco saturados, sombras simples de un solo tono, como un dibujo coloreado a mano. Iluminación plana y suave: sin rayos de sol, sin brillos ni reflejos. Fondos sencillos para que los personajes destaquen. Sin texto, sin letras, sin números ni rótulos. Deja libre de cosas importantes el tercio inferior (ahí irán los subtítulos).
+> ESTILO: cartoon de cómic con contornos negros gruesos, colores planos y mate, poco saturados, sombras simples de un solo tono, como un dibujo coloreado a mano. Iluminación plana y suave: sin rayos de sol, sin brillos ni reflejos. Fondos sencillos para que los personajes destaquen. Sin texto, sin letras, sin números ni rótulos (si sale una pantalla o un papel, solo con rayas o formas, nunca palabras). Deja libre de cosas importantes el tercio inferior de la imagen (ahí irán los subtítulos).
 >
 > PERSONAJES (muñecos de palitos):
 > - TODOS: cabeza blanca, grande y perfectamente redonda con contorno negro; cara sencilla y expresiva (ojos de punto o arcos, boca de una línea, cejas cuando haga falta); cuerpo, brazos y piernas de líneas negras finas; manos y pies redondeados.
 > - EL PROTAGONISTA: muñeco de palitos sin ropa, con pulseras azules en las muñecas.
-> - EL CAMARERO (años 20): muñeco de palitos con bigote fino, pajarita negra, chaleco negro y delantal blanco largo.
-> - BLUMA ZEIGARNIK: muñeca de palitos con media melena corta oscura de los años 20 y una bata blanca de laboratorio.
+> - BLUMA ZEIGARNIK (psicóloga de los años 20): muñeca de palitos con media melena corta oscura de los años 20, bata blanca de laboratorio y un cuaderno.
+> - LOS VOLUNTARIOS: muñecos de palitos normales, sin ropa.
 >
 > Cuando te pida una escena, genera solo esa imagen.
 
-### Escenas
+### Escenas (pedir una a una)
 
 | Nº | Momento de la voz | Pide a ChatGPT |
 |---|---|---|
-| 01 | «¿Por qué tu cerebro recuerda lo que dejas a medias…» | Escena 1: el protagonista de noche en la cama, con los ojos muy abiertos, sin poder dormir; sobre su cabeza flotan una tarea a medias: un puzle sin terminar, una lista de cosas con casillas vacías y una barra de carga a la mitad. Habitación azul oscuro. |
-| 02 | «…casi el doble que lo que terminas?» | Escena 2: pantalla dividida. A la izquierda, un puzle terminado que se desvanece como humo; a la derecha, un puzle a medias que brilla, grande y nítido. El protagonista en medio mira el de la derecha. |
-| 03 | «Es el efecto Zeigarnik.» | Escena 3: retrato de BLUMA ZEIGARNIK sonriendo con seguridad, con un cuaderno y un lápiz, delante de una pizarra con flechas y dibujos sencillos. |
-| 04 | «Berlín, años 20.» | Escena 4: vista de una calle de Berlín en los años 20: tranvía antiguo, farolas, edificios clásicos, muñecos de palitos con sombreros de la época. Luz suave de tarde. |
-| 05 | «En un café, un camarero se acordaba de todos los pedidos sin apuntar nada…» | Escena 5: interior de un café elegante de los años 20. EL CAMARERO, muy orgulloso, sostiene una bandeja con muchas tazas y platos, sin libreta; varios clientes muñecos de palitos en las mesas le miran sorprendidos. |
-| 06 | «…pero en cuanto la mesa pagaba, los olvidaba por completo.» | Escena 6: un cliente paga con monedas a EL CAMARERO, y al camarero se le escapan del cerebro, como globos, dibujitos de una taza, un pastel y una tostada. El camarero tiene cara de no acordarse de nada. |
-| 07 | «Una psicóloga, Bluma Zeigarnik, lo llevó al laboratorio:» | Escena 7: BLUMA ZEIGARNIK observando al camarero desde una mesa del café, tomando notas en su cuaderno con cara de haber tenido una gran idea; una bombilla encendida sobre su cabeza. |
-| 08 | «interrumpía a la gente a mitad de unas tareas.» | Escena 8: un laboratorio sencillo de los años 20. Un muñeco de palitos montando una figura de cubos y otro haciendo un dibujo; BLUMA ZEIGARNIK les levanta la mano diciendo «¡alto!» y los dos se quedan con la tarea a medias, con cara de fastidio. |
-| 09 | «Y recordaban las que dejaron a medias casi el doble que las terminadas.» | Escena 9: el muñeco del laboratorio pensando; en un bocadillo de pensamiento grande se ven las tareas a medias muy nítidas y en color, y las terminadas pequeñas, en gris y borrosas. |
-| 10 | «Tu cerebro deja una pestaña abierta hasta que acabas.» | Escena 10: un cerebro rosa de dibujos animados visto como la pantalla de un ordenador con muchas pestañas abiertas encima; una de ellas parpadea. Fondo azul. |
-| 11 | (sigue la misma frase) | Escena 11: el protagonista viendo una serie en el sofá; la pantalla se ha cortado en el momento más intrigante y él se agarra la cabeza desesperado. |
-| 12 | «El truco: si te cuesta empezar algo,» | Escena 12: el protagonista frente a una montaña enorme de papeles y libros, con cara de agobio, sin atreverse a empezar. |
-| 13 | «…empieza solo dos minutos.» | Escena 13: el protagonista, ya animado, trabajando concentrado en la mesa con un pequeño reloj de arena a su lado; la montaña de papeles empieza a hacerse más pequeña. |
-| 14 | «Mándaselo a quien lo deja todo a medias.» | Escena 14: el protagonista guiña un ojo y señala hacia el espectador con una mano mientras con la otra sostiene un móvil; fondo de color alegre amarillo con rayos. |
+| 01 | «¿Por qué no puedes olvidar esa conversación que se quedó a medias?» | Escena 1: el protagonista de noche, tumbado en la cama con los ojos muy abiertos sin poder dormir. Sobre su cabeza, un bocadillo de pensamiento: él mismo hablando con otro muñeco que se marcha a mitad de la conversación, y el bocadillo de diálogo entre los dos está roto por la mitad (sin letras). Habitación azul oscuro. |
+| 02 | «Una psicóloga, Bluma Zeigarnik,» | Escena 2: retrato de BLUMA ZEIGARNIK sonriendo con seguridad, con su cuaderno, en un laboratorio sencillo de los años 20 con estanterías de madera y frascos. |
+| 03 | «pidió a varias personas tareas muy sencillas.» | Escena 3: una mesa larga de laboratorio de los años 20. Tres VOLUNTARIOS hacen tareas sencillas: uno apila cubos de madera, otro ensarta cuentas en un hilo y otro dobla un papel. BLUMA ZEIGARNIK les observa con su cuaderno. |
+| 04 | «A unas las dejó terminar.» | Escena 4: un VOLUNTARIO pone el último cubo en lo alto de su torre terminada y levanta los brazos contento; BLUMA ZEIGARNIK asiente y hace una marca en su cuaderno. |
+| 05 | «A otras las interrumpía justo antes de acabar.» | Escena 5: otro VOLUNTARIO está a punto de poner el último cubo en su torre, pero BLUMA ZEIGARNIK le levanta la mano para que pare; él se queda congelado con el cubo en el aire y cara de fastidio. |
+| 06 | «Después les preguntó qué tareas recordaban.» | Escena 6: BLUMA ZEIGARNIK con el cuaderno, preguntando a un VOLUNTARIO sentado, que se rasca la cabeza intentando acordarse. |
+| 07 | «Y recordaban mejor las que habían dejado sin terminar.» | Escena 7: el VOLUNTARIO pensando; en un bocadillo de pensamiento grande, la torre sin terminar aparece grande, nítida y a todo color, mientras las tareas terminadas se ven pequeñas, grises y borrosas al fondo. |
+| 08 | «Es el efecto Zeigarnik.» | Escena 8: BLUMA ZEIGARNIK orgullosa, señalando una pizarra en la que hay dibujado un círculo completo pequeño y un círculo sin cerrar mucho más grande (sin palabras). |
+| 09 | «Por eso vuelve a tu cabeza ese mensaje que nunca tuvo respuesta:» | Escena 9: el protagonista sentado en el sofá mirando el móvil con cara triste; en la pantalla se ve una sola burbuja de mensaje enviada (sin letras, solo rayas) y debajo un hueco vacío, sin respuesta. |
+| 10 | «tu cerebro sigue buscándole un final.» | Escena 10: un cerebro rosa de dibujos animados gigante con un puzle encima al que le falta la última pieza; un muñeco de palitos diminuto busca la pieza con una linterna. Fondo azul. |
+| 11 | «No todos los estudios lo han repetido igual…» | Escena 11: varios científicos muñecos de palitos con bata alrededor de una mesa llena de papeles; unos asienten, otros se encogen de hombros; en el centro, una balanza equilibrada. |
+| 12 | «…pero dime: ¿qué cosa que dejaste a medias todavía no puedes olvidar?» | Escena 12: el protagonista de noche junto a la ventana, pensativo, mirando hacia el espectador; a su alrededor, cosas a medias: un cuadro sin terminar, una guitarra con una cuerda suelta y una carta sin acabar sobre la mesa. Luz azulada de luna, suave. |
 
 ---
 
-## 3. Clips para Google Flow (Frames to Video, vertical 9:16; súbelos como 01.mp4, etc.)
+## 3. Clips para Google Flow (Frames to Video, vertical 9:16) → `public/zeigarnik/01.mp4`, etc.
 
 Pegar al final de cada prompt:
 ```
 Keep the exact same flat 2D cartoon style, colors and characters as the reference image. Static locked camera: no zoom, no pan, no camera movement. Only the characters move, with smooth, simple cartoon animation. No text, no subtitles. No dialogue, no music, no sound.
 ```
 
-- **01**: `The stick figure in bed tosses and turns, then stares at the ceiling with wide open eyes while the floating unfinished puzzle, checklist and half loading bar gently bob above his head.`
-- **05**: `The proud waiter balances the tray full of cups and plates, spins around elegantly and sets the cups down on the tables one by one, while the customers clap in surprise.`
-- **06**: `The customer hands over the coins; at that moment the little pictures of the cup, cake and toast float out of the waiter's head like balloons and disappear, and his face goes blank.`
-- **08**: `The researcher raises her hand to say stop; the two stick figures freeze in the middle of their tasks and look at each other, annoyed.`
-- **14**: `The stick figure with blue bracelets holds a phone in one hand, winks one eye and points his other hand straight at the viewer with a confident smile.`
+- **01**: `The stick figure in bed turns from one side to the other, then stares at the ceiling with wide open eyes. In the thought bubble, the other stick figure turns and walks away mid-conversation.`
+- **05**: `The volunteer slowly lifts the last block towards the top of the tower; the researcher raises her hand to say stop and he freezes with the block in the air, then lowers his shoulders, annoyed.`
+- **09**: `The stick figure looks at the phone, waits, taps the screen, waits again and sighs, lowering the phone a little. Nothing new appears on the screen.`
+- **10**: `The tiny stick figure walks across the giant brain, sweeping the flashlight beam from side to side, looking for the missing puzzle piece.`
+- **12**: `The stick figure at the window slowly turns his head from the night outside towards the viewer, with a thoughtful, slightly sad smile.`
 
-(Si solo puedes 3: 05, 06 y 08.)
+Si solo puedes 3: **01, 05 y 09**.
