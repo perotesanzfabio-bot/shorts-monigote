@@ -15,7 +15,7 @@ TILES[0] = { label: "ZEIGARNIK", bg: "#2f63b5", img: "zeigarnik/02.png", imgW: 7
 const FPS = 30;
 const fs = (s: number) => Math.round(s * FPS);
 // zona segura TikTok/Shorts: arriba la barra «Siguiendo/Para ti», abajo usuario y descripción, a la derecha los iconos
-const SAFE = { top: 250, caps: 1110, band: 1290 };
+const SAFE = { top: 318, caps: 1150, band: 200 };
 const props = () => getInputProps() as { noaudio?: boolean; nocap?: boolean };
 const cl = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => { const t = cl(x); return t * t * (3 - 2 * t); };
@@ -118,8 +118,8 @@ export const Zeigarnik: React.FC = () => {
       <Note txt={"«no siempre se repite»"} a={35.4} b={38.1} top={120} size={78} />
       <Note txt={"¿Y tú?"} a={38.3} b={43.0} top={130} size={140} rot={-5} />
       {/* franja de título fija */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: SAFE.band, height: 118, background: "rgba(14,40,24,0.82)", display: "flex", alignItems: "center", justifyContent: "center", paddingRight: 110,
-        fontFamily: "Montserrat", fontWeight: 800, fontSize: 66, color: "#ffffff", letterSpacing: 1, whiteSpace: "nowrap", textShadow: "0 4px 0 #000" }}>EFECTO ZEIGARNIK</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: SAFE.band, height: 100, background: "rgba(14,40,24,0.82)", display: "flex", alignItems: "center", justifyContent: "center", paddingRight: 110,
+        fontFamily: "Montserrat", fontWeight: 800, fontSize: 58, color: "#ffffff", letterSpacing: 1, whiteSpace: "nowrap", textShadow: "0 4px 0 #000" }}>EFECTO ZEIGARNIK</div>
       {!props().nocap && <Captions />}
       </Sequence>
       {!props().noaudio && <Audio src={staticFile("mix_zeigarnik.wav")} />}
