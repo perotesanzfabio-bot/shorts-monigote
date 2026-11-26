@@ -7,12 +7,14 @@ import { Universo25, UNIVERSO_FRAMES } from "./universo25/Short";
 import { MitoTest, MITO_FRAMES } from "./mito/Short";
 import { Franklin, FRANKLIN_FRAMES } from "./franklin/Short";
 import { Franklin2, FRANKLIN2_FRAMES } from "./franklin2/Short";
+import { Zeigarnik, ZEIGARNIK_FRAMES } from "./zeigarnik/Short";
 export const Root: React.FC = () => (
   <>
     <Composition id="CervezasTest" component={CervezasTest} durationInFrames={TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Despertar3" component={Despertar} durationInFrames={DESPERTAR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Metabolismo30" component={Metabolismo} durationInFrames={METABOLISMO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Universo25" component={Universo25} durationInFrames={UNIVERSO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Zeigarnik" component={Zeigarnik} durationInFrames={ZEIGARNIK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Franklin2" component={Franklin2} durationInFrames={FRANKLIN2_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Franklin" component={Franklin} durationInFrames={FRANKLIN_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MitoTest" component={MitoTest} durationInFrames={MITO_FRAMES} fps={30} width={1080} height={1920} />

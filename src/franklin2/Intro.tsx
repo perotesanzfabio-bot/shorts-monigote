@@ -6,7 +6,7 @@ import { drawMonigote, MOpts } from "../universo25/monigote";
 
 export const INTRO_FRAMES = 54; // 1,8 s
 const TW = 540, TH = 480;
-type Tile = { label: string; bg: string; draw?: (g: CanvasRenderingContext2D) => void };
+export type Tile = { label: string; bg: string; draw?: (g: CanvasRenderingContext2D) => void; img?: string; imgW?: number; imgX?: number; imgY?: number };
 
 const mono = (g: CanvasRenderingContext2D, o: MOpts, x: number, sole: number, s: number) => {
   g.save(); g.translate(x, sole); g.scale(s, s); g.translate(-300, -975); drawMonigote(new Pen(g), o); g.restore();
@@ -16,8 +16,8 @@ const txt = (g: CanvasRenderingContext2D, s: string, x: number, y: number, size:
   g.lineWidth = size * 0.16; g.strokeStyle = "#111"; g.strokeText(s, x, y); g.fillStyle = fill; g.fillText(s, x, y);
 };
 
-const TILES: Tile[] = [
-  { label: "BEN FRANKLIN", bg: "#3c8f5a" }, // casilla con la ilustración (03.png)
+export const TILES_FRANKLIN: Tile[] = [
+  { label: "BEN FRANKLIN", bg: "#3c8f5a", img: "franklin/03.png", imgW: 700, imgX: -110, imgY: -40 }, // casilla con la ilustración
   { label: "EFECTO HALO", bg: "#6a3fa0", draw: (g) => {
     mono(g, { expr: "proud", arms: "down" }, 270, 400, 0.36);
     g.strokeStyle = "#ffd23f"; g.lineWidth = 12; g.beginPath(); g.ellipse(270, 110, 70, 18, 0, 0, 7); g.stroke();
@@ -49,16 +49,16 @@ const TILES: Tile[] = [
   } },
 ];
 
-const Grid: React.FC = () => {
+const Grid: React.FC<{ tiles: Tile[] }> = ({ tiles }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const h = delayRender("intro-grid");
     document.fonts.load("800 60px Montserrat").then(() => {
       const g = ref.current!.getContext("2d")!; g.clearRect(0, 0, 1080, 1920);
-      TILES.forEach((t, i) => {
+      tiles.forEach((t, i) => {
         const x = (i % 2) * TW, y = Math.floor(i / 2) * TH;
         g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, TW, TH); g.clip();
-        if (i > 0) { g.fillStyle = t.bg; g.fillRect(0, 0, TW, TH); t.draw?.(g); }
+        if (!t.img) { g.fillStyle = t.bg; g.fillRect(0, 0, TW, TH); t.draw?.(g); }
         txt(g, t.label, TW / 2, TH - 52, t.label.length > 12 ? 50 : 60, "#ffffff");
         g.restore();
       });
@@ -74,9 +74,9 @@ const Grid: React.FC = () => {
 const OUT = "-4px -4px 0 #111, 4px -4px 0 #111, -4px 4px 0 #111, 4px 4px 0 #111, 0 4px 0 #111, 0 -4px 0 #111, 4px 0 0 #111, -4px 0 0 #111";
 const back = (x: number) => { const t = Math.min(1, Math.max(0, x)), c = 1.8; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
 
-export const Intro: React.FC = () => {
+export const Intro: React.FC<{ tiles?: Tile[]; caption?: [string, string, string] }> = ({ tiles = TILES_FRANKLIN, caption = ["EFECTOS", " PSICOLÓGICOS", "EXPLICADOS HOY"] }) => {
   const f = useCurrentFrame();
-  // zoom acelerado hacia la casilla de Ben Franklin (arriba a la izquierda), como en el Barco de Teseo
+  // zoom acelerado hacia la casilla destacada (arriba a la izquierda), como en el Barco de Teseo
   const u = Math.min(1, Math.max(0, (f - 16) / (INTRO_FRAMES - 16)));
   const k = u * u * u;
   const s = 1 + k * 1.0; // 1 → 2 (la casilla ocupa el ancho)
@@ -84,15 +84,15 @@ export const Intro: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#f4f1ea", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, transformOrigin: "0% 0%", transform: `scale(${s})` }}>
-        {/* casilla de Franklin: su ilustración recortada */}
-        <div style={{ position: "absolute", left: 0, top: 0, width: TW, height: TH, overflow: "hidden", background: "#3c8f5a" }}>
-          <Img src={staticFile("franklin/03.png")} style={{ position: "absolute", width: 700, left: -110, top: -40 }} />
-        </div>
-        <Grid />
+        {tiles.map((t, i) => t.img ? (
+          <div key={i} style={{ position: "absolute", left: (i % 2) * TW, top: Math.floor(i / 2) * TH, width: TW, height: TH, overflow: "hidden", background: t.bg }}>
+            <Img src={staticFile(t.img)} style={{ position: "absolute", width: t.imgW ?? 700, left: t.imgX ?? -80, top: t.imgY ?? -40 }} />
+          </div>) : null)}
+        <Grid tiles={tiles} />
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1540, textAlign: "center", transform: `scale(${0.85 + 0.15 * k2})`,
         fontFamily: "Montserrat", fontWeight: 800, fontSize: 86, lineHeight: 1.1, color: "#fff", textShadow: OUT }}>
-        <span style={{ color: "#ffd23f" }}>EFECTOS</span> PSICOLÓGICOS<br />EXPLICADOS HOY
+        <span style={{ color: "#ffd23f" }}>{caption[0]}</span>{caption[1]}<br />{caption[2]}
       </div>
     </AbsoluteFill>
   );
