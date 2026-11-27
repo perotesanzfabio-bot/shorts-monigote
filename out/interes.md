@@ -53,11 +53,18 @@ Termina cada prompt con:
 ```
 Keep the exact same dark film-noir 2D cartoon style, black, grey and dark red palette and the same characters as the reference image. Slow, subtle, ominous movement. No happy expressions. No dialogue, no music, no sound.
 ```
-Acciones (en medio):
+Acciones (en medio). Escenas 01–14 en vídeo; 15, 16 y 17 se quedan como foto (las animo yo con zoom):
+- **01**: `The stick figure slowly looks down at the red footprints on the floor; the dim light flickers once.`
+- **02**: `The silhouette walks slowly out through the door towards the red light without turning back; the small stick figure stays still in the dark room.`
 - **03**: `The door slowly opens a little more; the silhouette with red eyes leans in and stares; the hanging lamp swings slightly.`
+- **04**: `The stick figure lifts his cup and shrugs slightly; across the table, the figure in shadow keeps a cold, frozen smile and slowly taps the table with one finger.`
+- **05**: `The figure waves with one hand while the other hand hides the red folder further behind his back; on the wall, his shadow shows the folder clearly.`
+- **06**: `The hand slowly slides out of the darkness and drags the three red objects towards itself, one by one.`
+- **07**: `Raindrops run down the window; the stick figure turns the dark phone over in his hand, waits, and lowers it.`
 - **08**: `The figure walks away while his body slowly dissolves into black smoke from the feet up, until only the red key falls to the floor.`
+- **09**: `Rain falls; the two stick figures stay still under the umbrella while the black silhouettes walk past around them without looking.`
+- **10**: `The figure bends down, picks up the red box and turns away; behind the window, the stick figure watches him leave.`
+- **11**: `The figure gestures kindly while talking; on the wall, his horned shadow does not move, keeping its arms crossed.`
+- **12**: `The clock hand moves until it reaches the red mark; at that moment the silhouette steps out of the shadow next to the clock.`
+- **13**: `The black silhouettes slowly walk away to both sides and disappear; only the true friend stays next to the stick figure, who looks at his empty hands.`
 - **14**: `The white smiling mask falls slowly and hits the floor; behind it, the two red eyes in the shadow open and glow brighter.`
-- **16**: `The red puppet strings tighten and slowly lift the arms of the stick figure; he looks up at the strings, realizing.`
-- **17**: `The stick figure slowly raises his eyes to look straight at the viewer; the red reflection in his eyes flickers once.`
-
-Si solo puedes 3: **03, 14 y 16**.
