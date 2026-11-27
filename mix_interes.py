@@ -73,7 +73,9 @@ for tb in np.arange(33.0, 61.0, 1.1):
 # ---- chasquidos: al final de cada remate (palabras que cierran frase) ----
 REMATE = {"pista.", "falta.", "brazo.", "abras.", "algo,", "vez.", "queda,", "recoger.", "diga,", "aparece.", "máscara.", "valoren.", "compañía,", "ella.", "comentarios.", "aprendido."}
 snaps = [w["e"] + 0.06 for w in words if w["w"] in REMATE]
-for ts in snaps: add(sfx, snap(0.55), ts)
+SNAP = __import__("os").environ.get("SNAP", "0") == "1"
+if SNAP:
+    for ts in snaps: add(sfx, snap(0.55), ts)
 # golpes graves en los momentos clave
 for tb in [10.8, 31.4, 49.0, 59.5]: add(sfx, boom(0.55), tb)
 add(sfx, riser(1.4, 0.12), 47.5)   # antes de «se cae la máscara»
