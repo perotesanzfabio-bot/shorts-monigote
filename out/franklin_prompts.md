@@ -8,7 +8,7 @@ Las imágenes NO deben llevar texto: los subtítulos, las preguntas y el título
 
 ## MENSAJE INICIAL (pegar una vez)
 
-> Vamos a hacer 16 ilustraciones para un vídeo vertical de YouTube Shorts. Todas en formato VERTICAL 2:3 (1024x1536), mismo estilo y mismos personajes en todas.
+> Vamos a hacer 16 ilustraciones para un vídeo vertical de YouTube Shorts. Todas en formato VERTICAL 9:16 (como la pantalla de un móvil), mismo estilo y mismos personajes en todas.
 >
 > ESTILO: cartoon de cómic con contornos negros gruesos, colores planos saturados y sombreado suave, fondos detallados y alegres. Sin texto, sin letras, sin números ni rótulos en la imagen. Deja libre el tercio inferior de la imagen de cosas importantes (ahí irán los subtítulos).
 >

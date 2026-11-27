@@ -20,7 +20,7 @@ Fuente: Feld S. L., «Why your friends have more friends than you do», *America
 
 ### MENSAJE INICIAL (pegar una vez, en un chat nuevo)
 
-> Vamos a hacer 12 ilustraciones para un vídeo vertical de TikTok / YouTube Shorts. Todas en formato VERTICAL 2:3 (1024x1536), mismo estilo y mismos personajes en todas.
+> Vamos a hacer 12 ilustraciones para un vídeo vertical de TikTok / YouTube Shorts. Todas en formato VERTICAL 9:16 (como la pantalla de un móvil), mismo estilo y mismos personajes en todas.
 >
 > ESTILO: cartoon de cómic con contornos negros gruesos, colores planos y mate, poco saturados, sombras simples de un solo tono, como un dibujo coloreado a mano. Iluminación plana y suave: sin rayos de sol, sin brillos ni reflejos. Fondos sencillos para que los personajes destaquen. Sin texto, sin letras, sin números ni rótulos (si sale una pantalla o un papel, solo con rayas o formas, nunca palabras).
 >

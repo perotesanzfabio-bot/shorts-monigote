@@ -3,7 +3,7 @@
 ## MENSAJE INICIAL (pegar una vez, en un chat nuevo)
 
 ```
-Vamos a hacer ilustraciones para una serie de vídeos verticales de TikTok / YouTube Shorts sobre psicología oscura y relaciones. Todas en formato VERTICAL 2:3 (1024x1536), mismo estilo y mismos personajes en todas.
+Vamos a hacer ilustraciones para una serie de vídeos verticales de TikTok / YouTube Shorts sobre psicología oscura y relaciones. Todas en formato VERTICAL 9:16 (como la pantalla de un móvil), mismo estilo y mismos personajes en todas.
 
 ESTILO: cine negro en dibujo animado. Ilustración 2D plana con contornos negros gruesos, ambiente oscuro, serio e inquietante: NADA alegre ni infantil. Paleta casi monocroma de negros, grises carbón y rojo sangre oscuro; el único color intenso es un ROJO que marca lo importante de cada escena (un objeto, una mirada, una sombra). Iluminación dramática de claroscuro: un solo foco de luz dura (lámpara, ventana, farola o pantalla), sombras negras muy largas, mucho espacio en negro. Ligero grano de película. Sin texto, sin letras, sin números ni rótulos.
 
