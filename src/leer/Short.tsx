@@ -1,0 +1,104 @@
+// «La habilidad más peligrosa: leer a la gente» — estilo oscuro (cine negro stickman).
+// 20 imágenes de ChatGPT con movimiento de cámara; cortes secos, viñeta y grano,
+// subtítulos serif en blanco centrados (palabras clave en rojo) y chasquidos en los remates (en el audio).
+import React from "react";
+import { AbsoluteFill, Audio, getInputProps, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
+import "@fontsource/newsreader/600.css";
+import CAPS from "./captions.json";
+import WORDS from "../../public/leer/words.json";
+// texto original (mayúsculas de frase y puntuación) por frame de inicio de palabra
+const ORIG = new Map((WORDS as { w: string; s: number }[]).map((w) => [Math.round(w.s * 30), w.w]));
+
+export const LEER_FRAMES = 1788; // 59,6 s
+const FPS = 30;
+const fs = (s: number) => Math.round(s * FPS);
+const props = () => getInputProps() as { noaudio?: boolean; nocap?: boolean };
+const cl = (x: number) => Math.min(1, Math.max(0, x));
+const ease = (x: number) => { const t = cl(x); return t * t * (3 - 2 * t); };
+
+type Shot = { a: number; b: number; src: string; push?: [number, number, number, number] };
+// tiempos de palabra de la voz (public/interes/words.json)
+const SHOTS: Shot[] = [
+  { a: 0, b: 2.0, src: "01.png", push: [1.0, 1.12, 50, 35] },
+  { a: 2.0, b: 7.28, src: "02.png", push: [1.12, 1.0, 50, 40] },
+  { a: 7.28, b: 9.34, src: "03.png", push: [1.0, 1.1, 40, 30] },
+  { a: 9.34, b: 12.24, src: "04.png", push: [1.0, 1.14, 50, 30] },
+  { a: 12.24, b: 15.04, src: "05.png", push: [1.55, 1.7, 34, 42] },
+  { a: 15.04, b: 16.98, src: "06.png", push: [1.0, 1.12, 55, 40] },
+  { a: 16.98, b: 18.08, src: "07.png", push: [1.0, 1.1, 50, 45] },
+  { a: 18.08, b: 21.52, src: "08.png", push: [1.1, 1.0, 60, 40] },
+  { a: 21.52, b: 24.64, src: "09.png", push: [1.0, 1.12, 40, 35] },
+  { a: 24.64, b: 26.42, src: "10.png", push: [1.0, 1.12, 50, 30] },
+  { a: 26.42, b: 29.72, src: "11.png", push: [1.12, 1.0, 50, 35] },
+  { a: 29.72, b: 32.12, src: "12.png", push: [1.0, 1.16, 50, 30] },
+  { a: 32.12, b: 35.42, src: "13.png", push: [1.0, 1.1, 50, 40] },
+  { a: 35.42, b: 37.16, src: "14.png", push: [1.1, 1.0, 45, 40] },
+  { a: 37.16, b: 38.6, src: "15.png", push: [1.0, 1.12, 50, 35] },
+  { a: 38.6, b: 42.94, src: "16.png", push: [1.0, 1.1, 40, 40] },
+  { a: 42.94, b: 47.52, src: "17.png", push: [1.12, 1.0, 50, 35] },
+  { a: 47.52, b: 51.62, src: "18.png", push: [1.0, 1.14, 50, 40] },
+  { a: 51.62, b: 56.54, src: "19.png", push: [1.0, 1.12, 50, 40] },
+  { a: 56.54, b: 59.6, src: "20.png", push: [1.0, 1.2, 50, 38] },
+];
+
+const ShotView: React.FC<{ s: Shot }> = ({ s }) => {
+  const f = useCurrentFrame(), dur = s.b - s.a;
+  if (s.src.endsWith(".mp4")) {
+    // clips de 4 s: si el plano es más largo, cámara lenta (nunca por debajo de 0,65)
+    const rate = Math.max(0.65, Math.min(1, 4.0 / dur));
+    return <OffthreadVideo src={staticFile("leer/" + s.src)} muted playbackRate={rate} style={{ width: 1080, height: 1920, objectFit: "cover" }} />;
+  }
+  const [s0, s1, ox, oy] = s.push!;
+  const k = ease(f / (dur * FPS));
+  return (
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <Img src={staticFile("leer/" + s.src)} style={{ width: 1080, height: 1920, objectFit: "cover", transformOrigin: `${ox}% ${oy}%`, transform: `scale(${interpolate(k, [0, 1], [s0, s1])})` }} />
+    </AbsoluteFill>
+  );
+};
+
+const Captions: React.FC = () => {
+  const f = useCurrentFrame();
+  const C = (CAPS as { a: number; b: number; words: { w: string; a: number; hot: boolean }[] }[]).find((c) => f >= c.a && f < c.b);
+  if (!C) return null;
+  const a = cl((f - C.a) / 5);
+  return (
+    <div style={{ position: "absolute", left: 70, right: 170, top: 1060, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 18px", opacity: a, transform: `translateY(${(1 - a) * 10}px)` }}>
+      {C.words.map((w, i) => (
+        <span key={i} style={{ fontFamily: "Newsreader", fontWeight: 600, fontSize: 70, lineHeight: 1.15, color: w.hot ? "#ff3b3b" : "#f2f2f2",
+          textShadow: "0 0 12px rgba(0,0,0,0.95), 0 3px 4px rgba(0,0,0,0.9)" }}>{ORIG.get(w.a) ?? w.w.toLowerCase()}</span>
+      ))}
+    </div>
+  );
+};
+
+/** grano de película animado (ruido SVG que cambia de semilla cada 2 frames) */
+const Grain: React.FC = () => {
+  const f = useCurrentFrame(), seed = Math.floor(f / 2) % 50;
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 0.09, mixBlendMode: "screen", pointerEvents: "none" }}>
+      <filter id={`g${seed}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={seed} /><feColorMatrix type="saturate" values="0" /></filter>
+      <rect width="100%" height="100%" filter={`url(#g${seed})`} />
+    </svg>
+  );
+};
+
+export const Leer: React.FC = () => {
+  const f = useCurrentFrame();
+  const fadeOut = cl((f - fs(58.9)) / fs(0.7));
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      {SHOTS.map((s, i) => (
+        <Sequence key={i} from={fs(s.a)} durationInFrames={fs(s.b) - fs(s.a)}>
+          <ShotView s={s} />
+        </Sequence>
+      ))}
+      {/* viñeta */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.65) 100%)" }} />
+      <Grain />
+      {!props().nocap && <Captions />}
+      <AbsoluteFill style={{ background: "#000", opacity: fadeOut }} />
+      {!props().noaudio && <Audio src={staticFile("leer/mix.wav")} />}
+    </AbsoluteFill>
+  );
+};

@@ -9,12 +9,14 @@ import { Franklin, FRANKLIN_FRAMES } from "./franklin/Short";
 import { Franklin2, FRANKLIN2_FRAMES } from "./franklin2/Short";
 import { Zeigarnik, ZEIGARNIK_FRAMES } from "./zeigarnik/Short";
 import { Interes, INTERES_FRAMES } from "./interes/Short";
+import { Leer, LEER_FRAMES } from "./leer/Short";
 export const Root: React.FC = () => (
   <>
     <Composition id="CervezasTest" component={CervezasTest} durationInFrames={TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Despertar3" component={Despertar} durationInFrames={DESPERTAR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Metabolismo30" component={Metabolismo} durationInFrames={METABOLISMO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Universo25" component={Universo25} durationInFrames={UNIVERSO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Leer" component={Leer} durationInFrames={LEER_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Interes" component={Interes} durationInFrames={INTERES_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Zeigarnik" component={Zeigarnik} durationInFrames={ZEIGARNIK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Franklin2" component={Franklin2} durationInFrames={FRANKLIN2_FRAMES} fps={30} width={1080} height={1920} />
