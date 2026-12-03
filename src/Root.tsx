@@ -14,12 +14,14 @@ import { Rasgos, RASGOS_FRAMES } from "./rasgos/Short";
 import { Vibras, VIBRAS_FRAMES } from "./vibras/Short";
 import { Edad25, EDAD25_FRAMES } from "./edad25/Short";
 import { Copia, COPIA_FRAMES } from "./copia/Short";
+import { Ensueno, ENSUENO_FRAMES } from "./ensueno/Short";
 export const Root: React.FC = () => (
   <>
     <Composition id="CervezasTest" component={CervezasTest} durationInFrames={TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Despertar3" component={Despertar} durationInFrames={DESPERTAR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Metabolismo30" component={Metabolismo} durationInFrames={METABOLISMO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Universo25" component={Universo25} durationInFrames={UNIVERSO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Ensueno" component={Ensueno} durationInFrames={ENSUENO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Copia" component={Copia} durationInFrames={COPIA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Edad25" component={Edad25} durationInFrames={EDAD25_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Vibras" component={Vibras} durationInFrames={VIBRAS_FRAMES} fps={30} width={1080} height={1920} />
