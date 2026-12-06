@@ -7,7 +7,7 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, lfilter
 
-SR = 44100; DUR = 71.0; N = int(SR * DUR)
+SR = 44100; DUR = 72.8; N = int(SR * DUR)
 rng = np.random.default_rng(21)
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "public/infj/voz.mp3", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
 voice = np.frombuffer(raw, np.float32).astype(np.float64)
@@ -67,7 +67,7 @@ for k, tn in enumerate(np.arange(4.0, 67, 8.0)):
     f = [587.3, 523.3, 440.0, 466.2][k % 4]; tt_ = tt(3.0)
     add(mus, 0.035 * (np.sin(2 * np.pi * f * tt_) + 0.3 * np.sin(4 * np.pi * f * tt_)) * np.exp(-tt_ * 1.4), tn)
 # latido lento en la segunda mitad (sube la tensión)
-for tb in np.arange(48.6, 69.0, 1.1):
+for tb in np.arange(49.3, 70.5, 1.1):
     add(mus, heartbeat(0.22), tb)
 
 # ---- chasquidos: al final de cada remate (palabras que cierran frase) ----
@@ -77,8 +77,8 @@ SNAP = __import__("os").environ.get("SNAP", "0") == "1"
 if SNAP:
     for ts in snaps: add(sfx, snap(0.55), ts)
 # golpes graves en los momentos clave
-for tb in [7.68, 35.58, 51.58]: add(sfx, boom(0.5), tb)   # INFJ / el problema / solos
-add(sfx, riser(1.4, 0.12), 34.2)   # antes de «Pero aquí empieza el problema»
+for tb in [8.1, 36.06, 52.52]: add(sfx, boom(0.5), tb)   # INFJ / el problema / solos
+add(sfx, riser(1.4, 0.12), 34.7)   # antes de «Pero aquí empieza el problema»
 
 
 # ---- mezcla ----

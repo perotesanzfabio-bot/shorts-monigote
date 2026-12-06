@@ -9,7 +9,7 @@ import WORDS from "../../public/infj/words.json";
 // texto original (mayúsculas de frase y puntuación) por frame de inicio de palabra
 const ORIG = new Map((WORDS as { w: string; s: number }[]).map((w) => [Math.round(w.s * 30), w.w]));
 
-export const INFJ_FRAMES = 2130; // 71 s
+export const INFJ_FRAMES = 2184; // 72,8 s
 const FPS = 30;
 const fs = (s: number) => Math.round(s * FPS);
 const props = () => getInputProps() as { noaudio?: boolean; nocap?: boolean };
@@ -19,26 +19,26 @@ const ease = (x: number) => { const t = cl(x); return t * t * (3 - 2 * t); };
 type Shot = { a: number; b: number; src: string; push?: [number, number, number, number] };
 // tiempos de palabra de la voz (public/interes/words.json)
 const SHOTS: Shot[] = [
-  { a: 0, b: 4.42, src: "01.png", push: [1.15, 1.28, 40, 35] },
-  { a: 4.42, b: 7.68, src: "02.png", push: [1.28, 1.12, 60, 40] },
-  { a: 7.68, b: 10.08, src: "03.png", push: [1.04, 1.0, 50, 30] },
-  { a: 10.08, b: 14.44, src: "04.png", push: [1.2, 1.32, 55, 40] },
-  { a: 14.44, b: 17.46, src: "05.png", push: [1.3, 1.15, 50, 35] },
-  { a: 17.46, b: 19.5, src: "06.png", push: [1.12, 1.26, 60, 45] },
-  { a: 19.5, b: 21.28, src: "07.png", push: [1.15, 1.28, 40, 35] },
-  { a: 21.28, b: 22.12, src: "08.png", push: [1.28, 1.12, 60, 40] },
-  { a: 22.12, b: 24.54, src: "09.png", push: [1.12, 1.25, 45, 30] },
-  { a: 24.54, b: 31.74, src: "10.png", push: [1.0, 1.22, 50, 45] },
-  { a: 31.74, b: 35.58, src: "11.png", push: [1.3, 1.15, 50, 35] },
-  { a: 35.58, b: 37.9, src: "12.png", push: [1.12, 1.26, 60, 45] },
-  { a: 37.9, b: 40.42, src: "13.png", push: [1.15, 1.28, 40, 35] },
-  { a: 40.42, b: 43.38, src: "14.png", push: [1.28, 1.12, 60, 40] },
-  { a: 43.38, b: 48.56, src: "15.png", push: [1.12, 1.25, 45, 30] },
-  { a: 48.56, b: 51.58, src: "16.png", push: [1.2, 1.32, 55, 40] },
-  { a: 51.58, b: 56.5, src: "17.png", push: [1.3, 1.15, 50, 35] },
-  { a: 56.5, b: 62.34, src: "18.png", push: [1.12, 1.26, 60, 45] },
-  { a: 62.34, b: 64.32, src: "19.png", push: [1.15, 1.28, 40, 35] },
-  { a: 64.32, b: 71.0, src: "20.png", push: [1.35, 1.0, 50, 40] },
+  { a: 0, b: 4.2, src: "01.png", push: [1.15, 1.28, 40, 35] },
+  { a: 4.2, b: 8.1, src: "02.png", push: [1.28, 1.12, 60, 40] },
+  { a: 8.1, b: 9.86, src: "03.png", push: [1.04, 1.0, 50, 30] },
+  { a: 9.86, b: 14.4, src: "04.png", push: [1.2, 1.32, 55, 40] },
+  { a: 14.4, b: 17.76, src: "05.png", push: [1.3, 1.15, 50, 35] },
+  { a: 17.76, b: 19.78, src: "06.png", push: [1.12, 1.26, 60, 45] },
+  { a: 19.78, b: 21.48, src: "07.png", push: [1.15, 1.28, 40, 35] },
+  { a: 21.48, b: 22.24, src: "08.png", push: [1.28, 1.12, 60, 40] },
+  { a: 22.24, b: 24.6, src: "09.png", push: [1.12, 1.25, 45, 30] },
+  { a: 24.6, b: 32.53, src: "10.png", push: [1.0, 1.22, 50, 45] },
+  { a: 32.53, b: 36.06, src: "11.png", push: [1.3, 1.15, 50, 35] },
+  { a: 36.06, b: 38.44, src: "12.png", push: [1.12, 1.26, 60, 45] },
+  { a: 38.44, b: 41.16, src: "13.png", push: [1.15, 1.28, 40, 35] },
+  { a: 41.16, b: 44.06, src: "14.png", push: [1.28, 1.12, 60, 40] },
+  { a: 44.06, b: 49.28, src: "15.png", push: [1.12, 1.25, 45, 30] },
+  { a: 49.28, b: 52.52, src: "16.png", push: [1.2, 1.32, 55, 40] },
+  { a: 52.52, b: 57.32, src: "17.png", push: [1.3, 1.15, 50, 35] },
+  { a: 57.32, b: 63.4, src: "18.png", push: [1.12, 1.26, 60, 45] },
+  { a: 63.4, b: 65.44, src: "19.png", push: [1.15, 1.28, 40, 35] },
+  { a: 65.44, b: 72.8, src: "20.png", push: [1.35, 1.0, 50, 40] },
 ];
 
 const ShotView: React.FC<{ s: Shot }> = ({ s }) => {
@@ -98,7 +98,7 @@ const BigNum: React.FC = () => {
 
 export const Infj: React.FC = () => {
   const f = useCurrentFrame();
-  const fadeOut = cl((f - fs(70.2)) / fs(0.8));
+  const fadeOut = cl((f - fs(72.0)) / fs(0.8));
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {SHOTS.map((s, i) => (
