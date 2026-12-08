@@ -5,10 +5,11 @@
 //  glitch → bandas desplazadas + separación RGB + parpadeo
 //  dip    → oscurecimiento a negro con humo/grano
 //  punch  → zoom de impacto con rebote
+//  camera → flash de cámara de fotos: fogonazo blanco instantáneo que se apaga, con la imagen sobreexpuesta
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 
-export type FxKind = "flash" | "whip" | "glitch" | "dip" | "punch" | "none";
+export type FxKind = "flash" | "camera" | "whip" | "glitch" | "dip" | "punch" | "none";
 const cl = (x: number) => Math.min(1, Math.max(0, x));
 const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
@@ -59,6 +60,17 @@ export const Fx: React.FC<{ dur: number; fin?: FxKind; fout?: FxKind; nIn?: numb
     );
   }
 
+  if (st.kind === "camera") {
+    // salida: la imagen se sobreexpone en 2 frames; entrada: fogonazo blanco total que se apaga rápido
+    const e = st.dir > 0 ? Math.pow(p, 1.6) : p;
+    return (
+      <AbsoluteFill style={{ background: "#000" }}>
+        <AbsoluteFill style={{ filter: `brightness(${1 + 1.8 * e}) contrast(${1 - 0.3 * e})`, transform: `scale(${1 + 0.03 * e})` }}>{children}</AbsoluteFill>
+        <AbsoluteFill style={{ background: `rgba(255,255,255,${st.dir > 0 ? e : 0.85 * e * e})` }} />
+      </AbsoluteFill>
+    );
+  }
+
   if (st.kind === "whip") {
     // barrido lateral: la salida se va hacia la izquierda, la entrada llega desde la derecha
     const e = p * p, x = st.dir < 0 ? -e * 420 : e * 420;
@@ -76,7 +88,7 @@ export const Fx: React.FC<{ dur: number; fin?: FxKind; fout?: FxKind; nIn?: numb
     for (let i = 0; i < bands; i++) {
       const r = rnd(seed * 31 + i * 7 + f * 13);
       const h = 1920 / bands, y0 = i * h;
-      const off = (r - 0.5) * 260 * p * (rnd(i + f) > 0.35 ? 1 : 0);
+      const off = (r - 0.5) * 380 * p * (rnd(i + f) > 0.3 ? 1 : 0);
       out.push(
         <AbsoluteFill key={i} style={{ clipPath: `inset(${y0}px 0 ${1920 - y0 - h}px 0)`, transform: `translateX(${off}px)` }}>
           <RGB dx={22 * p}>{children}</RGB>
