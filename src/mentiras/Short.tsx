@@ -5,14 +5,16 @@ import React from "react";
 import { AbsoluteFill, Audio, getInputProps, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import "@fontsource/newsreader/600.css";
 import CAPS from "./captions.json";
+import { Fx, FxDefs, FxKind } from "../fx/Transitions";
 import WORDS from "../../public/mentiras/words.json";
 // texto original (mayúsculas de frase y puntuación) por frame de inicio de palabra
 const ORIG = new Map((WORDS as { w: string; s: number }[]).map((w) => [Math.round(w.s * 30), w.w]));
 
+export const MENTIRAS_FX_FRAMES = 2424;
 export const MENTIRAS_FRAMES = 2424; // 80,8 s
 const FPS = 30;
 const fs = (s: number) => Math.round(s * FPS);
-const props = () => getInputProps() as { noaudio?: boolean; nocap?: boolean };
+const props = () => getInputProps() as { noaudio?: boolean; nocap?: boolean; nofx?: boolean };
 const cl = (x: number) => Math.min(1, Math.max(0, x));
 const ease = (x: number) => { const t = cl(x); return t * t * (3 - 2 * t); };
 
@@ -47,6 +49,21 @@ const SHOTS: Shot[] = [
   { a: 76.02, b: 80.8, src: "20.png", push: [1.0, 1.18, 50, 40] },
 ];
 
+// tipo de transición en cada corte (cut k = entre SHOTS[k] y SHOTS[k+1])
+const CUTS: FxKind[] = [
+  "whip", "dip", "flash",     // gancho → máscaras → puerta → tarjeta UNO
+  "punch", "whip", "flash",   // 1
+  "punch", "whip", "dip", "flash", // 2
+  "punch", "whip", "glitch", "flash", // 3
+  "punch", "whip", "flash",   // 4
+  "punch", "whip", "dip", "flash", // 5
+  "punch", "glitch", "whip", "dip", // 6
+];
+const fxFor = (i: number): [FxKind, FxKind] => {
+  const out = i < CUTS.length ? CUTS[i] : "none", inn = i > 0 ? CUTS[i - 1] : "none";
+  const half = (k: FxKind): FxKind => (k === "punch" ? "none" : k);
+  return [inn, half(out)]; // el "punch" solo se aplica al entrar (tarjeta → mentira)
+};
 const ShotView: React.FC<{ s: Shot }> = ({ s }) => {
   const f = useCurrentFrame(), dur = s.b - s.a;
   if (s.src.endsWith(".mp4")) {
@@ -107,9 +124,13 @@ export const Mentiras: React.FC = () => {
   const fadeOut = cl((f - fs(80.0)) / fs(0.8));
   return (
     <AbsoluteFill style={{ background: "#000" }}>
+      <FxDefs />
       {SHOTS.map((s, i) => (
         <Sequence key={i} from={fs(s.a)} durationInFrames={fs(s.b) - fs(s.a)}>
-          <ShotView s={s} />
+          {props().nofx ? <ShotView s={s} /> : (
+            <Fx dur={fs(s.b) - fs(s.a)} fin={fxFor(i)[0]} fout={fxFor(i)[1]} seed={i + 1}
+              nIn={fxFor(i)[0] === "dip" ? 9 : 7} nOut={fxFor(i)[1] === "dip" ? 9 : 6}><ShotView s={s} /></Fx>
+          )}
         </Sequence>
       ))}
       {/* viñeta */}
@@ -117,7 +138,7 @@ export const Mentiras: React.FC = () => {
       <Grain />
       {!props().nocap && <Captions />}
       <AbsoluteFill style={{ background: "#000", opacity: fadeOut }} />
-      {!props().noaudio && <Audio src={staticFile("mentiras/mix.wav")} />}
+      {!props().noaudio && <Audio src={staticFile(props().nofx ? "mentiras/mix.wav" : "mentiras/mix_fx.wav")} />}
     </AbsoluteFill>
   );
 };

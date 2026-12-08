@@ -2,7 +2,7 @@
 Voz + dron grave en re menor con pulso lento tipo latido + chasquidos al final de cada remate
 (colocados automáticamente con los tiempos de palabra) + golpes graves en los momentos clave.
 Salida: public/mentiras/mix.wav (loudnorm -14 LUFS)."""
-import json, subprocess
+import json, os, subprocess
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, lfilter
@@ -81,6 +81,26 @@ for tb in [9.72, 18.84, 30.5, 41.18, 50.9, 63.02]: add(sfx, boom(0.5), tb)   # c
 add(sfx, riser(1.4, 0.12), 61.6)   # antes del número seis
 
 
+
+# ---- sonidos de transición (versión con efectos: FX=1) ----
+import os
+if os.environ.get("FX") == "1":
+    CUTS = [(1.68,"whip"),(3.76,"dip"),(9.72,"flash"),(13.12,"whip"),(18.84,"flash"),(23.18,"whip"),(26.22,"dip"),(30.5,"flash"),
+            (34.52,"whip"),(37.64,"glitch"),(41.18,"flash"),(45.02,"whip"),(50.9,"flash"),(55.9,"whip"),(58.88,"dip"),(63.02,"flash"),
+            (66.24,"glitch"),(71.44,"whip"),(76.02,"dip")]
+    def wsh(d, g, lo=500, hi=6000):
+        n = rng.standard_normal(int(SR * d)); t = tt(d)
+        return g * bp(n, lo, hi) * np.sin(np.pi * t / d) ** 2
+    def crackle(d, g):
+        t = tt(d); n = rng.standard_normal(len(t)) * (rng.random(len(t)) > 0.97)
+        buzz = np.sign(np.sin(2 * np.pi * 120 * t)) * (np.sin(2 * np.pi * 23 * t) > 0)
+        return g * (bp(n, 1500, 9000) * 3 + 0.25 * lp(buzz, 3000)) * np.exp(-t * 4)
+    for tc, k in CUTS:
+        if k == "whip": add(sfx, wsh(0.35, 0.18), tc - 0.2)
+        elif k == "flash": add(sfx, wsh(0.45, 0.14, 2000, 12000) * np.linspace(0, 1, int(SR * 0.45)) ** 2, tc - 0.42)
+        elif k == "glitch": add(sfx, crackle(0.3, 0.2), tc - 0.12)
+        elif k == "dip": add(sfx, wsh(0.6, 0.08, 200, 1500), tc - 0.4)
+
 # ---- mezcla ----
 env = np.convolve(np.abs(v), np.ones(int(SR * 0.08)) / int(SR * 0.08), "same")
 on = np.clip(env / 0.04, 0, 1)
@@ -89,5 +109,5 @@ mix = v + 0.9 * mus_d + 0.9 * sfx
 fade = np.ones(N); fade[-int(SR * 1.0):] = np.linspace(1, 0, int(SR * 1.0)); mix *= fade
 mix = np.tanh(mix * 1.1) / 1.1
 st = np.stack([mix, mix], 1)
-wavfile.write("public/mentiras/mix_raw.wav", SR, (st / np.max(np.abs(st)) * 0.9 * 32767).astype(np.int16))
+wavfile.write("public/mentiras/" + ("mixfx_raw.wav" if os.environ.get("FX") == "1" else "mix_raw.wav"), SR, (st / np.max(np.abs(st)) * 0.9 * 32767).astype(np.int16))
 print("chasquidos en:", [round(x, 2) for x in snaps])
