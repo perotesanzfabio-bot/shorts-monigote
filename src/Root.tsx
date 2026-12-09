@@ -21,12 +21,14 @@ import { Infj, INFJ_FRAMES } from "./infj/Short";
 import { Amistad6, AMISTAD6_FRAMES } from "./amistad6/Short";
 import { Mentiras, MENTIRAS_FRAMES } from "./mentiras/Short";
 import { Refuerzo, REFUERZO_FRAMES } from "./refuerzo/Short";
+import { B3Talento, B3TALENTO_FRAMES } from "./b3talento/Short";
 export const Root: React.FC = () => (
   <>
     <Composition id="CervezasTest" component={CervezasTest} durationInFrames={TEST_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Despertar3" component={Despertar} durationInFrames={DESPERTAR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Metabolismo30" component={Metabolismo} durationInFrames={METABOLISMO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Universo25" component={Universo25} durationInFrames={UNIVERSO_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="B3Talento" component={B3Talento} durationInFrames={B3TALENTO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Refuerzo" component={Refuerzo} durationInFrames={REFUERZO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Mentiras" component={Mentiras} durationInFrames={MENTIRAS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Amistad6" component={Amistad6} durationInFrames={AMISTAD6_FRAMES} fps={30} width={1080} height={1920} />
