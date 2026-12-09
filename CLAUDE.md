@@ -88,3 +88,7 @@ Voz `public/voz_universo25.mp3` (67,9 s; lo ha decidido el usuario, más largo q
 npx remotion still src/index.ts Universo25 out/f.png --frame=980 --scale=0.5 --props='{"dpr":0.5,"noaudio":true}' --gl=swangle --browser-executable=/usr/bin/google-chrome
 ```
 - Para muchas capturas, empaquetar una vez (`npx remotion bundle src/index.ts --out-dir=X`) y pasar `X` a `remotion still`: va mucho más rápido.
+
+## Vídeos B3 · TV retro (skill directing-stickman-videos)
+- `src/b3talento/` (`B3Talento`, 45,3 s): «falta de experiencia no es falta de capacidad». Pictograma `fig()` como la muestra B3 (cabeza separada, tronco cápsula, contorno oscuro en brazo/pierna de delante, manos por cinemática inversa: `hf`/`hb` = "chin" | "brow" | "knee" | punto). Sin cabecera ni música (la pone el usuario).
+- `src/foco/` (`Foco`, 39,4 s): «¿Por qué crees que todo el mundo se ha fijado en ti?» (efecto foco, sin citar estudios). 13 planos `SH` con transiciones `CUTS` (src/fx/Transitions.tsx); subtítulos en un canvas aparte para que no les afecten. Audio `mix_foco.py` (efectos CC0 de la skill en `public/foco/sfx`, sin música).
