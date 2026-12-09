@@ -24,6 +24,7 @@ import { Refuerzo, REFUERZO_FRAMES } from "./refuerzo/Short";
 import { B3Talento, B3TALENTO_FRAMES } from "./b3talento/Short";
 import { Foco, FOCO_FRAMES } from "./foco/Short";
 import { Critica, CRITICA_FRAMES } from "./critica/Short";
+import { Noche, NOCHE_FRAMES } from "./noche/Short";
 export const Root: React.FC = () => (
   <>
     <Composition id="CervezasTest" component={CervezasTest} durationInFrames={TEST_FRAMES} fps={30} width={1080} height={1920} />
@@ -33,6 +34,7 @@ export const Root: React.FC = () => (
     <Composition id="B3Talento" component={B3Talento} durationInFrames={B3TALENTO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Foco" component={Foco} durationInFrames={FOCO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Critica" component={Critica} durationInFrames={CRITICA_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Noche" component={Noche} durationInFrames={NOCHE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Refuerzo" component={Refuerzo} durationInFrames={REFUERZO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Mentiras" component={Mentiras} durationInFrames={MENTIRAS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Amistad6" component={Amistad6} durationInFrames={AMISTAD6_FRAMES} fps={30} width={1080} height={1920} />
