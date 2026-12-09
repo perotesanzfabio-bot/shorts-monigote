@@ -4,3 +4,4 @@ out/*.jpg
 out/*.log
 tools/earshot/
 tools/whisperx/
+public/*/mix_raw.wav
