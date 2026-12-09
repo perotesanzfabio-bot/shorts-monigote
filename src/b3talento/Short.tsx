@@ -23,29 +23,56 @@ const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
 type Pose = {
   x: number; gy: number; s?: number; col?: string; sit?: boolean; seatH?: number; lean?: number; headDrop?: number;
   legs?: [[number, number], [number, number]]; arms?: [[number, number], [number, number]]; dir?: number; alpha?: number;
+  // destinos de mano (cinemática inversa): «face»/«chin»/«brow» = relativo a la cabeza, «knee» = rodilla, o punto absoluto
+  hf?: P | "chin" | "brow" | "knee"; hb?: P | "chin" | "brow" | "knee"; bf?: number; bb?: number;
 };
 const seg = (g: CanvasRenderingContext2D, a: P, ang: number, len: number, w: number, dir: number): P => {
   const b: P = [a[0] + Math.sin(rad(ang)) * len * dir, a[1] + Math.cos(rad(ang)) * len];
   g.lineWidth = w; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); return b;
 };
+const ik = (a: P, t: P, l1: number, l2: number, bend: number): P => {
+  const dx = t[0] - a[0], dy = t[1] - a[1], d = Math.min(l1 + l2 - 1, Math.max(Math.abs(l1 - l2) + 1, Math.hypot(dx, dy)));
+  const base = Math.atan2(dy, dx), k = Math.acos(Math.min(1, Math.max(-1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))));
+  return [a[0] + Math.cos(base + bend * k) * l1, a[1] + Math.sin(base + bend * k) * l1];
+};
+// trazo con hueco oscuro alrededor (como el contorno fino de la muestra B3)
+const limb = (g: CanvasRenderingContext2D, pts: P[], w: number, col: string, gap: number) => {
+  g.save(); g.lineCap = "round"; g.lineJoin = "round";
+  if (gap > 0) { g.strokeStyle = BG; g.lineWidth = w + gap * 2; g.beginPath(); pts.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.stroke(); }
+  g.strokeStyle = col; g.lineWidth = w; g.beginPath(); pts.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.stroke(); g.restore();
+};
 const fig = (g: CanvasRenderingContext2D, p: Pose) => {
   const s = p.s ?? 1, dir = p.dir ?? 1, col = p.col ?? WHITE;
-  g.save(); g.globalAlpha = p.alpha ?? 1; g.strokeStyle = col; g.fillStyle = col; g.lineCap = "round"; g.lineJoin = "round";
-  const legL = 150 * s, armU = 118 * s, armL = 108 * s, torso = 175 * s, r = 52 * s;
-  const legs = p.legs ?? (p.sit ? [[90, 0], [86, 2]] : [[6, 0], [-6, 0]]);
-  const hip: P = p.sit ? [p.x, p.gy - (p.seatH ?? 230) * s] : [p.x, p.gy - 2 * legL + 6 * s];
-  // piernas (detrás primero)
-  for (const [a1, a2] of [legs[1], legs[0]]) { const k = seg(g, hip, a1, legL, 50 * s, dir); seg(g, k, a2, legL, 50 * s, dir); }
-  const lean = p.lean ?? 0;
-  const sh: P = [hip[0] + Math.sin(rad(lean)) * torso * dir, hip[1] - Math.cos(rad(lean)) * torso];
-  // brazo de atrás, tronco, cabeza, brazo de delante
-  const arms = p.arms ?? [[8, 4], [-8, -4]];
-  g.strokeStyle = col; { const e = seg(g, sh, arms[1][0], armU, 42 * s, dir); seg(g, e, arms[1][1], armL, 40 * s, dir); }
-  g.lineWidth = 96 * s; g.beginPath(); g.moveTo(hip[0], hip[1] - 20 * s); g.lineTo(sh[0], sh[1] + 10 * s); g.stroke();
-  const hd = p.headDrop ?? 0;
-  const hc: P = [sh[0] + Math.sin(rad(lean + hd)) * (r + 30 * s) * dir, sh[1] - Math.cos(rad(lean + hd)) * (r + 30 * s)];
-  g.beginPath(); g.arc(hc[0], hc[1], r, 0, 7); g.fill();
-  { const e = seg(g, sh, arms[0][0], armU, 42 * s, dir); seg(g, e, arms[0][1], armL, 40 * s, dir); }
+  // en gris, las piezas de atrás se oscurecen un poco para separar capas
+  const back = col === WHITE ? "#c9cbcd" : "#6c7076";
+  const legL = 150 * s, armU = 112 * s, armL = 104 * s, torso = 150 * s, tw = 104 * s, r = 54 * s, lw = 60 * s, aw = 40 * s, gap = 6 * s;
+  const lean = p.lean ?? 0, hd = p.headDrop ?? 0;
+  const legs = p.legs ?? (p.sit ? [[90, 0], [88, 0]] : [[6, 0], [-6, 0]]);
+  const hip: P = p.sit ? [p.x, p.gy - (p.seatH ?? 272) * s] : [p.x, p.gy - 2 * legL - 4 * s];
+  const P2 = (a: P, ang: number, len: number): P => [a[0] + Math.sin(rad(ang)) * len * dir, a[1] + Math.cos(rad(ang)) * len];
+  const sh: P = P2(hip, 180 - lean, torso); // centro del hombro (arriba del tronco)
+  const hc: P = P2(sh, 180 - (lean + hd), tw / 2 + 16 * s + r); // cabeza separada del tronco
+  const shoulder: P = P2(sh, 180 - lean, -16 * s);
+  // piernas: muslo + espinilla; sentado, la espinilla llega al suelo
+  const legPts = (lg: [number, number], i: number): P[] => {
+    const k = P2(hip, lg[0], legL + (i === 0 ? 4 * s : 0));
+    const shin = p.sit ? Math.max(60 * s, p.gy - k[1] - lw / 2 + 2) : legL;
+    return [hip, k, P2(k, lg[1], shin)];
+  };
+  const knee = legPts(legs[0], 0)[1];
+  const target = (h: P | "chin" | "brow" | "knee"): P => h === "chin" ? [hc[0] + 0.55 * r * dir, hc[1] + 0.85 * r] : h === "brow" ? [hc[0] + 0.85 * r * dir, hc[1] - 0.35 * r] : h === "knee" ? [knee[0] - 8 * s * dir, knee[1] - lw / 2 - aw / 2 + 4] : h;
+  const armPts = (i: number): P[] => {
+    const h = i === 0 ? p.hf : p.hb;
+    if (h) { const tg = target(h); const e = ik(shoulder, tg, armU, armL, (i === 0 ? p.bf ?? 1 : p.bb ?? 1) * dir); return [shoulder, e, tg]; }
+    const a = (p.arms ?? [[8, 4], [-8, -4]])[i]; const e = P2(shoulder, a[0], armU); return [shoulder, e, P2(e, a[1], armL)];
+  };
+  g.save(); g.globalAlpha = p.alpha ?? 1;
+  limb(g, legPts(legs[1], 1), lw, back, 0);           // pierna de atrás
+  limb(g, armPts(1), aw, back, 0);                      // brazo de atrás
+  limb(g, [hip, sh], tw, col, 0);                       // tronco (cápsula)
+  limb(g, legPts(legs[0], 0), lw, col, gap);            // pierna de delante con contorno
+  g.fillStyle = col; g.beginPath(); g.arc(hc[0], hc[1], r, 0, 7); g.fill();
+  limb(g, armPts(0), aw, col, gap);                     // brazo de delante con contorno
   g.restore();
   return { hip, sh, hc, r };
 };
@@ -62,11 +89,18 @@ const desk = (g: CanvasRenderingContext2D, x: number, w: number, top: number) =>
   g.save(); g.fillStyle = "#b8bcc2"; rrect(g, x, top, w, 18, 6); g.fill(); g.restore();
   line(g, [[x + 22, top + 18], [x + 22, GY]], 8, "#9a9ea4"); line(g, [[x + w - 22, top + 18], [x + w - 22, GY]], 8, "#9a9ea4");
 };
-const chair = (g: CanvasRenderingContext2D, x: number, dir = 1) => {
-  g.save(); g.fillStyle = "#b8bcc2";
-  rrect(g, x - 70, GY - 250, 150, 30, 12); g.fill();
-  rrect(g, x - 70 * dir - (dir > 0 ? 30 : -0), GY - 470, 34, 250, 16); g.fill();
-  g.restore(); line(g, [[x - 50, GY - 220], [x - 50, GY]], 10, "#b8bcc2"); line(g, [[x + 60, GY - 220], [x + 60, GY]], 10, "#b8bcc2");
+const chair = (g: CanvasRenderingContext2D, x: number, s = 1) => {
+  const top = GY - 245 * s, c = "#aeb3b9";
+  g.save(); g.fillStyle = c;
+  rrect(g, x - 110 * s, top - 230 * s, 46 * s, 270 * s, 23 * s); g.fill();   // respaldo
+  rrect(g, x - 110 * s, top, 220 * s, 44 * s, 20 * s); g.fill();             // asiento
+  g.restore();
+  line(g, [[x - 80 * s, top + 40 * s], [x - 80 * s, GY - 6]], 12 * s, c); line(g, [[x + 80 * s, top + 40 * s], [x + 80 * s, GY - 6]], 12 * s, c);
+};
+const stool = (g: CanvasRenderingContext2D, x: number, s = 1) => {
+  const top = GY - 245 * s, c = "#5a5e64";
+  g.save(); g.fillStyle = c; rrect(g, x - 100 * s, top, 200 * s, 40 * s, 18 * s); g.fill(); g.restore();
+  line(g, [[x - 70 * s, top + 36 * s], [x - 70 * s, GY - 6]], 12 * s, c); line(g, [[x + 70 * s, top + 36 * s], [x + 70 * s, GY - 6]], 12 * s, c);
 };
 const sheet = (g: CanvasRenderingContext2D, x: number, y: number, w = 90, h = 120, rot = 0, mark = 0) => {
   g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = WHITE; rrect(g, -w / 2, -h / 2, w, h, 6); g.fill();
@@ -98,15 +132,13 @@ const SIGNAL = [3.3, 10.54, 17.2, 26.82, 33.28, 37.82]; // interferencias breves
 
 const scene = (g: CanvasRenderingContext2D, t: number) => {
   g.fillStyle = BG; g.fillRect(0, 0, W, H);
-  // cabecera discreta como en la referencia
-  text(g, "MONIGOTE CURIOSO  /  SEÑAL 014", 90, 190, 30, "#5d6066", "left", 600);
-  text(g, "TRANSMISIÓN · REFLEXIÓN", 90, 230, 24, "#45484d", "left", 600);
 
   if (t < T[2]) {
     // 1–2: desplomado en la mesa con «NO SIRVO»; con «escucha esto» levanta la cabeza
     ground(g); desk(g, 520, 380, GY - 300); chair(g, 330);
     const up = sm((t - 3.45) / 0.5);
-    fig(g, { x: 330, gy: GY, sit: true, lean: lerp(38, 4, up), headDrop: lerp(25, 0, up), arms: up < 0.5 ? [[115, 95], [110, 92]] : [[lerp(115, 20, up), lerp(95, 10, up)], [lerp(110, 12, up), lerp(92, 6, up)]] });
+    if (up < 0.5) fig(g, { x: 330, gy: GY, sit: true, lean: lerp(38, 4, up), headDrop: lerp(25, 0, up), arms: [[115, 95], [110, 92]] });
+    else fig(g, { x: 330, gy: GY, sit: true, lean: lerp(20, 4, up), headDrop: 0, hf: "knee", hb: "knee", bf: -1, bb: -1 });
     ball(g, 700, GY - 326); ball(g, 790, GY - 324, 22); sheet(g, 860, GY - 330, 70, 40, 0.1);
     const lk = (t - 0.9) / 1.1, lout = 1 - sm((t - 3.4) / 0.4);
     label(g, "NO SIRVO PARA ESTO", 540, 560, lk * lout, 46, WHITE);
@@ -151,11 +183,12 @@ const scene = (g: CanvasRenderingContext2D, t: number) => {
     const on = sm(u / 0.25) * (1 - off);
     if (on > 0) { g.save(); g.globalAlpha = 0.22 * on; g.fillStyle = WHITE; g.beginPath(); g.moveTo(500, 330); g.lineTo(580, 330); g.lineTo(760, GY - 40); g.lineTo(320, GY - 40); g.closePath(); g.fill(); g.restore(); }
     line(g, [[470, 320], [610, 320]], 10, "#9a9ea4");
-    fig(g, { x: 540, gy: GY - 40, s: 0.95, col: on > 0.2 ? WHITE : GRAY, arms: [[150, 160], [-150, -160]], alpha: 1 - off });
+    fig(g, { x: 540, gy: GY - 40, s: 0.95, col: on > 0.2 ? WHITE : GRAY, arms: [[128, 150], [-128, -150]], alpha: 1 - off });
     if (off > 0) {
       // telón que se abre y descubre la duda
       const cx = lerp(540, 900, off);
-      fig(g, { x: 450, gy: GY, s: 0.85, sit: true, seatH: 170, lean: 26, headDrop: 18, arms: [[150, 222], [70, 20]], col: GRAY, alpha: off });
+      g.save(); g.globalAlpha = off; stool(g, 450, 0.85); g.restore();
+      fig(g, { x: 450, gy: GY, s: 0.85, sit: true, lean: 30, headDrop: 8, hf: "brow", hb: "knee", bf: 1, bb: 1, col: GRAY, alpha: off });
       g.save(); g.fillStyle = "#24262a"; g.fillRect(cx, 300, 1080 - cx, GY - 300); g.strokeStyle = "#4a4d52"; g.lineWidth = 4; for (let x = cx + 30; x < 1080; x += 60) { g.beginPath(); g.moveTo(x, 300); g.lineTo(x, GY); g.stroke(); } g.restore();
       for (let i = 0; i < 3; i++) { const k = sm((t - T[6] - 0.6 - i * 0.35) / 0.25); text(g, "?", 560 + i * 70, 560 - (i % 2) * 50, 90, GRAY, "center", 600, k); }
     }
@@ -185,13 +218,13 @@ const scene = (g: CanvasRenderingContext2D, t: number) => {
     ground(g);
     const yx = lerp(540, 270, split);
     chair(g, yx);
-    fig(g, { x: yx, gy: GY, sit: true, lean: 12, headDrop: 8, arms: [[150, 222], [70, 20]] });
+    fig(g, { x: yx, gy: GY, sit: true, lean: 24, headDrop: 10, hf: "chin", hb: "knee", bf: 1, bb: 1 });
     // burbuja de pensamiento con medidor de talento
     const bk = sm((u - 0.3) / 0.4) * (1 - split * 0.4);
     if (bk > 0) {
-      const bx = yx + 40, by = 560;
+      const bx = yx + 40, by = 400;
       g.save(); g.globalAlpha = bk; g.strokeStyle = WHITE; g.lineWidth = 5; g.beginPath(); g.ellipse(bx, by, 190, 120, 0, 0, 7); g.stroke();
-      g.beginPath(); g.arc(yx + 10, 730, 14, 0, 7); g.stroke(); g.beginPath(); g.arc(yx, 780, 9, 0, 7); g.stroke(); g.restore();
+      g.beginPath(); g.arc(yx + 70, 540, 14, 0, 7); g.stroke(); g.beginPath(); g.arc(yx + 100, 568, 9, 0, 7); g.stroke(); g.restore();
       text(g, "¿TALENTO?", bx, by - 50, 40, WHITE, "center", 600, bk);
       g.save(); g.globalAlpha = bk; g.strokeStyle = GRAY; g.lineWidth = 8; g.beginPath(); g.arc(bx, by + 50, 70, Math.PI, 0); g.stroke();
       const needle = Math.PI + (0.5 + 0.35 * Math.sin(u * 5)) * Math.PI; line(g, [[bx, by + 50], [bx + Math.cos(needle) * 60, by + 50 + Math.sin(needle) * 60]], 6, RED); g.restore();
@@ -224,7 +257,7 @@ const scene = (g: CanvasRenderingContext2D, t: number) => {
     const path: P[] = []; for (let i = 0; i <= 40; i++) { const k = i / 40; path.push([lerp(170, 880, k), lerp(GY, 560, k) + Math.sin(k * Math.PI * 2) * 40]); }
     // repisa de la persona admirada
     line(g, [[800, 560], [960, 560]], 10, "#9a9ea4");
-    fig(g, { x: 880, gy: 560, s: 0.6, col: GRAY, arms: [[30, 20], [-30, -20]] });
+    fig(g, { x: 880, gy: 560, s: 0.6, col: GRAY, arms: [[10, 6], [-10, -6]] });
     text(g, "QUIEN ADMIRAS", 760, 420, 34, GRAY, "right");
     const lit = Math.min(40, Math.floor(sm((u - 0.6) / 5.0) * 40));
     path.forEach((p, i) => { g.save(); g.fillStyle = i < lit ? WHITE : "#2c2e33"; g.beginPath(); g.arc(p[0], p[1], i < lit ? 9 : 7, 0, 7); g.fill(); g.restore(); });

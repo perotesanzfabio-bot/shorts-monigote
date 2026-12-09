@@ -1,5 +1,5 @@
 """Audio de B3 «Talento»: voz (cortada en 44,3 s, quitando una instrucción que se coló al final),
-música «Heartbreaking» de Kevin MacLeod (CC BY 4.0, muy baja) y efectos reales de la biblioteca de la skill
+sin música (la pone el usuario) y efectos reales de la biblioteca de la skill
 (Kenney CC0 y ArtisticDude), cada uno atado a una acción visible. Salida: public/b3talento/mix.wav"""
 import subprocess
 import numpy as np
@@ -17,7 +17,7 @@ def load(path, start=0.0, dur=None):
 
 v = np.zeros(N); voz = load("public/b3talento/voz.mp3", 0, 44.3)
 voz[-int(SR * 0.15):] *= np.linspace(1, 0, int(SR * 0.15)); v[: len(voz)] = voz
-mus = np.zeros(N); m = load(A + "music/bgm-heartbreaking.mp3", 0, DUR); mus[: len(m)] = m[:N]
+mus = np.zeros(N)  # sin música: la añade el usuario en edición
 t = np.arange(N) / SR
 mus *= np.minimum(1, t / 3.0) * np.minimum(1, (DUR - t) / 2.5)
 sfx = np.zeros(N)
@@ -60,7 +60,7 @@ for i in range(40): add(S["tick"], 38.42 + i * 0.125, 0.16)  # cada punto del ca
 # mezcla: la música se aparta bajo la voz
 env = np.convolve(np.abs(v), np.ones(int(SR * 0.08)) / int(SR * 0.08), "same")
 on = np.clip(env / 0.04, 0, 1)
-mix = v + 0.16 * mus * (1 - 0.4 * on) + 0.9 * sfx
+mix = v + 0 * mus + 0.9 * sfx
 fade = np.ones(N); fade[-int(SR * 0.8):] = np.linspace(1, 0, int(SR * 0.8)); mix *= fade
 mix = np.tanh(mix * 1.05) / 1.05
 st = np.stack([mix, mix], 1)

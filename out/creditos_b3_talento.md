@@ -1,17 +1,6 @@
 # Selected audio credits
 
-Only the following selected recordings are included in this project.
-
-## Heartbreaking (bgm-heartbreaking)
-
-Creator: Kevin MacLeod
-Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100208
-License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
-Required credit: "Heartbreaking" Kevin MacLeod (incompetech.com)
-Licensed under Creative Commons: By Attribution 4.0 License
-http://creativecommons.org/licenses/by/4.0/
-Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100208
-Library copy: original MP3 unchanged. In a finished video, disclose actual edits/synchronization.
+Only the following selected recordings are included in this project. No music is included (the creator adds their own in editing). All effects are CC0: no attribution required.
 
 ## Glitch 001 (kenney-interface-glitch-001)
 
