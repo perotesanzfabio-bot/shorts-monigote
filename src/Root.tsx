@@ -27,6 +27,7 @@ import { Critica, CRITICA_FRAMES } from "./critica/Short";
 import { Noche, NOCHE_FRAMES } from "./noche/Short";
 import { Atencion, ATENCION_FRAMES } from "./atencion/Short";
 import { DespertarMovil, DMOVIL_FRAMES } from "./despertarmovil/Short";
+import { TalentoOscuro, TALENTO_OSCURO_FRAMES } from "./talentooscuro/Short";
 export const Root: React.FC = () => (
   <>
     <Composition id="CervezasTest" component={CervezasTest} durationInFrames={TEST_FRAMES} fps={30} width={1080} height={1920} />
@@ -39,6 +40,7 @@ export const Root: React.FC = () => (
     <Composition id="Noche" component={Noche} durationInFrames={NOCHE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Atencion" component={Atencion} durationInFrames={ATENCION_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="DespertarMovil" component={DespertarMovil} durationInFrames={DMOVIL_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TalentoOscuro" component={TalentoOscuro} durationInFrames={TALENTO_OSCURO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Refuerzo" component={Refuerzo} durationInFrames={REFUERZO_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Mentiras" component={Mentiras} durationInFrames={MENTIRAS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Amistad6" component={Amistad6} durationInFrames={AMISTAD6_FRAMES} fps={30} width={1080} height={1920} />
