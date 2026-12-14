@@ -88,7 +88,7 @@ const Captions: React.FC = () => {
   const f = useCurrentFrame();
   const C = (CAPS as { a: number; b: number; words: { w: string; a: number; hot: boolean }[] }[]).find((c) => f >= c.a && f < c.b);
   if (!C) return null;
-  const a = cl((f - C.a) / 4);
+  const a = C.a === 0 ? 1 : cl((f - C.a) / 4); // el primer subtítulo ya entero en el fotograma 0
   return (
     <div style={{ position: "absolute", left: 70, right: 170, top: 1060, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 18px", opacity: a, transform: `translateY(${(1 - a) * 12}px) scale(${0.96 + 0.04 * a})` }}>
       {C.words.map((w, i) => {
@@ -114,7 +114,7 @@ const serif = (size: number, color = "#f2f2f2", italic = false): React.CSSProper
 /** gancho: «No sirvo para esto» arriba; con «escucha esto» se tacha en rojo y se va */
 const HookTitle: React.FC<{ t: number }> = ({ t }) => {
   if (t > 4.8) return null;
-  const a = cl(t / 0.12) * (1 - cl((t - 4.2) / 0.5)), strike = ease((t - 3.3) / 0.35);
+  const a = 1 - cl((t - 4.2) / 0.5), strike = ease((t - 3.3) / 0.35);
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: 230, textAlign: "center", opacity: a }}>
       <Backdrop top={0} h={110} />

@@ -88,7 +88,7 @@ const Captions: React.FC = () => {
   const f = useCurrentFrame();
   const C = (CAPS as { a: number; b: number; words: { w: string; a: number; hot: boolean }[] }[]).find((c) => f >= c.a && f < c.b);
   if (!C) return null;
-  const a = cl((f - C.a) / 4);
+  const a = C.a === 0 ? 1 : cl((f - C.a) / 4); // el primer subtítulo ya entero en el fotograma 0
   return (
     <div style={{ position: "absolute", left: 70, right: 170, top: 1060, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 18px", opacity: a, transform: `translateY(${(1 - a) * 12}px) scale(${0.96 + 0.04 * a})` }}>
       {C.words.map((w, i) => {
@@ -114,7 +114,7 @@ const serif = (size: number, color = "#f2f2f2", italic = false): React.CSSProper
 /** barra de ATENCIÓN arriba: se vacía con cada mirada al móvil, se rompe en «rota» y se recompone en «recuperar» */
 const AttentionBar: React.FC<{ t: number }> = ({ t }) => {
   if (t > 7.6) return null;
-  const a = cl(t / 0.1) * (1 - cl((t - 7.1) / 0.4));
+  const a = 1 - cl((t - 7.1) / 0.4); // visible desde el fotograma 0
   const drops = [0.4, 1.25, 2.1, 3.0, 3.9].filter((d) => t >= d).length;
   const lvl = t < 5.6 ? Math.max(0.12, 1 - drops * 0.17) : 0.12 + 0.88 * ease((t - 5.9) / 1.0);
   const brk = ease((t - 4.52) / 0.25) * (1 - ease((t - 5.6) / 0.6));

@@ -86,7 +86,7 @@ const Captions: React.FC = () => {
   const f = useCurrentFrame();
   const C = (CAPS as { a: number; b: number; words: { w: string; a: number; hot: boolean }[] }[]).find((c) => f >= c.a && f < c.b);
   if (!C) return null;
-  const a = cl((f - C.a) / 4);
+  const a = C.a === 0 ? 1 : cl((f - C.a) / 4); // el primer subtítulo ya entero en el fotograma 0
   return (
     <div style={{ position: "absolute", left: 70, right: 170, top: 1060, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 18px", opacity: a, transform: `translateY(${(1 - a) * 12}px) scale(${0.96 + 0.04 * a})` }}>
       {C.words.map((w, i) => {
@@ -119,7 +119,7 @@ const Eyes: React.FC<{ t: number }> = ({ t }) => {
   return (
     <svg width={1080} height={700} style={{ position: "absolute", left: 0, top: 120 }}>
       {EYES.map(([x, y, k], i) => {
-        const on = ease((t - t0 - i * (inA ? 0.28 : 0.04)) / 0.15);
+        const on = ease((t - t0 - i * (inA ? 0.28 : 0.04) + (inA ? 0.3 : 0)) / 0.15); // los primeros ojos ya abiertos en el fotograma 0
         const close = inA ? ease((t - 2.72 - i * 0.02) / 0.16) : ease((t - 27.95 - i * 0.09) / 0.12);
         const blink = (Math.floor((t + i * 0.7) * 10) % 27) === 0 ? 0.15 : 1;
         const open = Math.max(0.06, Math.min(blink, 1 - close)) * on;
