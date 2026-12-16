@@ -1,0 +1,256 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .t { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .full { position: absolute; inset: 0; }
+    .lg { font-family: "League Gothic"; font-weight: 400; text-transform: uppercase; line-height: 0.92; color: #f2f2f2;
+      text-shadow: 0 0 24px rgba(0,0,0,0.9), 0 6px 10px rgba(0,0,0,0.9); }
+    .nr { font-family: "Newsreader"; font-weight: 600; color: #f2f2f2; line-height: 1.1; text-shadow: 0 0 16px rgba(0,0,0,0.95), 0 3px 5px rgba(0,0,0,0.9); }
+    .it { font-style: italic; }
+    .red { color: #ff3b3b; }
+    .back { position: absolute; left: -100px; right: -100px; top: -70px; bottom: -70px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0) 72%); }
+    .rel { position: relative; }
+    .stack span { position: absolute; left: 0; right: 0; }
+  </style>
+  <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920">
+
+    <!-- viñeta y degradado inferior (toda la pieza) -->
+    <div id="oVig" class="clip full" data-start="0" data-duration="49.1" data-track-index="0"
+      style="background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%), linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.45) 64%, rgba(0,0,0,0.15) 100%);"></div>
+
+    <!-- GANCHO 0–1 s: título visible en el fotograma 0 y flecha de bucle girando alrededor del ovillo -->
+    <svg id="oLoop1" class="clip full" data-start="0" data-duration="0.95" data-track-index="1" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-ignore>
+      <g id="oLoop1g">
+        <path d="M 490 10 A 205 205 0 1 1 285 215" fill="none" stroke="#ff3b3b" stroke-width="14" stroke-linecap="round" />
+        <polygon points="250,190 320,190 285,250" fill="#ff3b3b" />
+      </g>
+    </svg>
+    <div id="oHook" class="clip t" data-start="0" data-duration="2.1" data-track-index="2" style="top: 760px;">
+      <div id="oHookIn" class="rel">
+        <div class="back"></div>
+        <div class="lg rel" style="font-size: 138px;">¿No puedes parar<br />de <span class="red">pensar</span>?</div>
+      </div>
+    </div>
+    <div id="oSlash" class="clip full" data-start="0.78" data-duration="0.3" data-track-index="3" data-layout-ignore>
+      <div id="oSlashLine" style="position:absolute; left:-200px; top:1111px; width:1480px; height:12px; background:#fff; box-shadow: 0 0 30px 8px rgba(255,255,255,0.8), 0 0 80px 20px rgba(255,60,60,0.6);"></div>
+    </div>
+
+    <!-- 1,3–2,6 s: el bucle gira cada vez más rápido alrededor del caos -->
+    <svg id="oLoop2" class="clip full" data-start="1.25" data-duration="1.37" data-track-index="1" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-ignore>
+      <g id="oLoop2g">
+        <path d="M 530 330 A 230 230 0 1 1 300 560" fill="none" stroke="#ff3b3b" stroke-width="14" stroke-linecap="round" />
+        <polygon points="265,535 335,535 300,595" fill="#ff3b3b" />
+      </g>
+    </svg>
+
+    <!-- 2,6–3,4 s: «en segundos» — cronómetro -->
+    <div id="oTimer" class="clip t" data-start="2.6" data-duration="0.82" data-track-index="2" style="top: 330px;">
+      <div id="oTimerIn" class="rel">
+        <div class="back"></div>
+        <div class="lg rel stack" style="font-size: 240px; height: 230px;">
+          <span id="oT0">0:00</span><span id="oT1">0:01</span><span id="oT2">0:02</span><span id="oT3" class="red">0:03</span>
+        </div>
+        <div class="nr it rel" style="font-size: 54px;">segundos</div>
+      </div>
+    </div>
+
+    <!-- 3,9–5,5 s: «casi NADIE la usa» -->
+    <div id="oNadie" class="clip t" data-start="3.88" data-duration="1.64" data-track-index="2" style="top: 330px;">
+      <div id="oNadieIn" class="rel">
+        <div class="back"></div>
+        <div id="oNadie1" class="nr it rel" style="font-size: 66px;">casi</div>
+        <div id="oNadie2" class="lg red rel" style="font-size: 330px;">nadie</div>
+        <div id="oNadie3" class="nr it rel" style="font-size: 66px;">la usa.</div>
+      </div>
+    </div>
+
+    <!-- 8,7–9,9 s: «lo estás ensayando» — visor de cámara, REC y número de toma -->
+    <div id="oRec" class="clip full" data-start="8.66" data-duration="1.26" data-track-index="2">
+      <svg class="full" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-ignore>
+        <g fill="none" stroke="#f2f2f2" stroke-width="8" stroke-linecap="square">
+          <path d="M 130 380 V 300 H 210" /><path d="M 870 300 H 950 V 380" /><path d="M 130 1160 V 1240 H 210" /><path d="M 950 1160 V 1240 H 870" />
+        </g>
+      </svg>
+      <div class="nr" style="position:absolute; left:150px; top:320px; font-size:52px;"><span id="oRecDot" class="red">●</span> REC</div>
+      <div class="lg stack" style="position:absolute; left:560px; width:320px; top:310px; height:90px; font-size:84px; text-align:right;">
+        <span id="oTk45">toma 45</span><span id="oTk46">toma 46</span><span id="oTk47" class="red">toma 47</span>
+      </div>
+    </div>
+
+    <!-- 11,4 s: TRAMPA -->
+    <div id="oTrampaFlash" class="clip full" data-start="11.4" data-duration="0.4" data-track-index="4" style="background:#ff1e1e; opacity:0;"></div>
+    <div id="oTrampa" class="clip t" data-start="11.42" data-duration="0.74" data-track-index="2" style="top: 360px;">
+      <div id="oTrampaIn" class="rel"><div class="back"></div><div class="lg red rel" style="font-size: 280px;">trampa</div></div>
+    </div>
+
+    <!-- 12,2–15,6 s: contador de repeticiones y barra de VERDAD -->
+    <div id="oMeter" class="clip t" data-start="12.16" data-duration="3.46" data-track-index="2" style="top: 720px;">
+      <div id="oMeterIn" class="rel">
+        <div class="back"></div>
+        <div class="nr it rel" style="font-size: 46px; color:#c9c9c9;">repeticiones</div>
+        <div id="oCount" class="lg rel" style="font-size: 170px;">1</div>
+        <div class="nr rel" style="font-size: 40px; margin-top: 6px; letter-spacing: 4px;">VERDAD</div>
+        <div class="rel" style="margin: 10px auto 0; width: 600px; height: 44px; border: 5px solid #f2f2f2; border-radius: 10px;">
+          <div id="oBar" style="position:absolute; left:4px; top:4px; bottom:4px; width:582px; background:#ff3b3b; border-radius:5px; transform-origin: 0% 50%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16,4–19,6 s: «No soy suficiente» a máquina + sello HECHO -->
+    <div id="oQuote" class="clip t" data-start="16.4" data-duration="3.16" data-track-index="2" style="top: 790px;">
+      <div id="oQuoteIn" class="rel">
+        <div class="back"></div>
+        <div class="nr it rel" style="font-size: 84px;"><span id="oQ0">«</span><span id="oQ1">N</span><span id="oQ2">o</span><span id="oQ3"> </span><span id="oQ4">s</span><span id="oQ5">o</span><span id="oQ6">y</span><span id="oQ7"> </span><span id="oQ8">s</span><span id="oQ9">u</span><span id="oQ10">f</span><span id="oQ11">i</span><span id="oQ12">c</span><span id="oQ13">i</span><span id="oQ14">e</span><span id="oQ15">n</span><span id="oQ16">t</span><span id="oQ17">e</span><span id="oQ18">»</span></div>
+        <div id="oStamp" class="lg red rel" style="display:inline-block; margin-top: 14px; font-size: 150px; padding: 6px 34px 0; border: 10px solid #ff3b3b; border-radius: 14px;">hecho</div>
+      </div>
+    </div>
+
+    <!-- 20,5–22,1 s: METACOGNICIÓN letra a letra -->
+    <div id="oMeta" class="clip t" data-start="20.45" data-duration="1.67" data-track-index="2" style="top: 880px;">
+      <div id="oMetaIn" class="rel">
+        <div class="back"></div>
+        <div class="nr it rel" style="font-size: 50px; color:#c9c9c9;">se llama</div>
+        <div class="lg rel" style="font-size: 150px;"><span id="oM0">M</span><span id="oM1">E</span><span id="oM2">T</span><span id="oM3">A</span><span id="oM4">C</span><span id="oM5">O</span><span id="oM6">G</span><span id="oM7">N</span><span id="oM8">I</span><span id="oM9">C</span><span id="oM10">I</span><span id="oM11">Ó</span><span id="oM12">N</span></div>
+        <div id="oMetaLine" class="rel" style="margin: 8px auto 0; width: 560px; height: 10px; background: #ff3b3b; transform-origin: 50% 50%;"></div>
+      </div>
+    </div>
+
+    <!-- 24,7–26,5 s: la frase, tachada -->
+    <div id="oStrike" class="clip t" data-start="24.68" data-duration="1.78" data-track-index="2" style="top: 800px;">
+      <div id="oStrikeIn" class="rel">
+        <div class="back"></div>
+        <div class="nr it rel" style="font-size: 92px;">«No soy suficiente»</div>
+        <div id="oStrikeLine" style="position:absolute; left:20px; right:20px; top:52px; height:12px; background:#ff3b3b; transform-origin: 0% 50%;"></div>
+      </div>
+    </div>
+
+    <!-- 26,5–30,8 s: la distancia -->
+    <div id="oDist" class="clip t" data-start="26.46" data-duration="4.38" data-track-index="2" style="top: 330px;">
+      <div id="oDistIn" class="rel">
+        <div class="back"></div>
+        <div class="nr it rel" style="font-size: 50px; color:#bdbdbd;"><span id="oD0">Estoy</span> <span id="oD1">teniendo</span> <span id="oD2">el</span> <span id="oD3">pensamiento</span> <span id="oD4">de</span> <span id="oD5">que…</span></div>
+        <div id="oDistQ" class="nr it rel" style="font-size: 92px; margin-top: 10px;">«no soy suficiente»</div>
+      </div>
+    </div>
+
+    <!-- 35,8–38,7 s: etiqueta MIEDO y pulsos que se calman -->
+    <div id="oTag" class="clip full" data-start="35.8" data-duration="0.64" data-track-index="2">
+      <div id="oTagIn" class="lg red" style="position:absolute; left:330px; top:880px; width:340px; padding: 14px 0 4px; font-size: 120px; text-align:center; background:#f2f2f2; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); text-shadow:none;">miedo</div>
+    </div>
+    <svg id="oPulse" class="clip full" data-start="36.42" data-duration="2.24" data-track-index="2" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-ignore>
+      <circle id="oP0" cx="520" cy="700" r="200" fill="none" stroke="#ff3b3b" stroke-width="8" />
+      <circle id="oP1" cx="520" cy="700" r="200" fill="none" stroke="#ff3b3b" stroke-width="8" />
+      <circle id="oP2" cx="520" cy="700" r="200" fill="none" stroke="#f2f2f2" stroke-width="6" />
+    </svg>
+
+    <!-- 40,2 s: ¿? -->
+    <div id="oQm" class="clip t" data-start="40.2" data-duration="1.86" data-track-index="2" style="top: 620px;">
+      <div id="oQmIn" class="nr red rel" style="font-size: 460px; line-height: 1;">?</div>
+    </div>
+
+    <!-- 42,1–45,2 s: la frase repetida una y otra vez -->
+    <div id="oEcho" class="clip t" data-start="42.06" data-duration="3.12" data-track-index="2" style="top: 320px;">
+      <div class="rel">
+        <div id="oE0" class="nr it" style="font-size: 60px; margin-left: -40px; opacity: 0.95;">no soy suficiente</div>
+        <div id="oE1" class="nr it" style="font-size: 60px; margin-left: 60px; opacity: 0.8;">no soy suficiente</div>
+        <div id="oE2" class="nr it" style="font-size: 60px; margin-left: -60px; opacity: 0.66;">no soy suficiente</div>
+        <div id="oE3" class="nr it" style="font-size: 60px; margin-left: 40px; opacity: 0.52;">no soy suficiente</div>
+        <div id="oE4" class="nr it" style="font-size: 60px; margin-left: -20px; opacity: 0.4;">no soy suficiente</div>
+        <div id="oE5" class="nr it" style="font-size: 60px; margin-left: 70px; opacity: 0.3;">no soy suficiente</div>
+        <div id="oE6" class="nr it" style="font-size: 60px; margin-left: -50px; opacity: 0.22;">no soy suficiente</div>
+      </div>
+    </div>
+
+    <!-- 45,2 s: el final -->
+    <div id="oFinal" class="clip t" data-start="45.18" data-duration="3.92" data-track-index="2" style="top: 760px;">
+      <div class="rel">
+        <div class="back"></div>
+        <div class="nr rel" style="font-size: 76px;"><span id="oF0">No</span> <span id="oF1">eres</span> <span id="oF2">tus</span> <span id="oF3">pensamientos.</span></div>
+        <div class="nr it rel" style="font-size: 86px; margin-top: 18px;"><span id="oF4">Eres</span> <span id="oF5">quien</span> <span id="oF6">los</span> <span id="oF7" class="red">escucha.</span></div>
+      </div>
+    </div>
+
+    <!-- destellos y glitches de los cortes -->
+    <div id="oFlash1" class="clip full" data-start="19.48" data-duration="0.4" data-track-index="4" style="background:#fff; opacity:0;"></div>
+    <div id="oFlash2" class="clip full" data-start="45.1" data-duration="0.4" data-track-index="4" style="background:#fff; opacity:0;"></div>
+    <div id="oGl1" class="clip full" data-start="9.8" data-duration="0.26" data-track-index="4" style="opacity:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0 3px, transparent 3px 7px), linear-gradient(180deg, transparent 30%, rgba(255,30,30,0.35) 30% 38%, transparent 38% 62%, rgba(0,200,255,0.25) 62% 66%, transparent 66%);"></div>
+    <div id="oGl2" class="clip full" data-start="11.38" data-duration="0.22" data-track-index="5" style="opacity:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0 3px, transparent 3px 7px), linear-gradient(180deg, transparent 20%, rgba(255,30,30,0.35) 20% 27%, transparent 27% 70%, rgba(0,200,255,0.25) 70% 74%, transparent 74%);"></div>
+    <div id="oGl3" class="clip full" data-start="26.34" data-duration="0.26" data-track-index="4" style="opacity:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0 3px, transparent 3px 7px), linear-gradient(180deg, transparent 44%, rgba(255,30,30,0.35) 44% 51%, transparent 51%);"></div>
+    <div id="oGl4" class="clip full" data-start="41.94" data-duration="0.26" data-track-index="4" style="opacity:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0 3px, transparent 3px 7px), linear-gradient(180deg, transparent 12%, rgba(255,30,30,0.35) 12% 19%, transparent 19% 55%, rgba(0,200,255,0.25) 55% 60%, transparent 60%);"></div>
+    <div id="oGl5" class="clip full" data-start="44.24" data-duration="0.3" data-track-index="5" style="opacity:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0 3px, transparent 3px 7px), linear-gradient(180deg, transparent 35%, rgba(255,30,30,0.35) 35% 42%, transparent 42%);"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // gancho: bucle girando, título presente desde el fotograma 0 que sale con el tajo
+    tl.fromTo("#oLoop1g", { rotation: 0 }, { rotation: 300, duration: 0.95, ease: "none", svgOrigin: "490 215" }, 0);
+    tl.fromTo("#oHookIn", { y: 0, opacity: 1, filter: "blur(0px)" }, { y: -50, opacity: 0, filter: "blur(10px)", duration: 0.14, ease: "power3.in", immediateRender: false }, 1.94);
+    tl.fromTo("#oHookIn", { x: 0 }, { keyframes: [{ x: 16 }, { x: -12 }, { x: 6 }, { x: 0 }], duration: 0.12, ease: "steps(1)", immediateRender: false }, 0.86);
+    tl.fromTo("#oSlashLine", { rotation: -12, scaleX: 0, opacity: 1, transformOrigin: "0% 50%" }, { rotation: -12, scaleX: 1, duration: 0.1, ease: "power4.out" }, 0.78);
+    tl.to("#oSlashLine", { opacity: 0, duration: 0.16, ease: "power2.in" }, 0.9);
+    tl.fromTo("#oLoop2g", { rotation: 0, opacity: 0 }, { rotation: 900, opacity: 1, duration: 1.37, ease: "power2.in", svgOrigin: "530 560" }, 1.25);
+    // cronómetro
+    tl.set("#oT1", { opacity: 0 }, 0); tl.set("#oT2", { opacity: 0 }, 0); tl.set("#oT3", { opacity: 0 }, 0);
+    tl.set("#oT0", { opacity: 0 }, 2.8); tl.set("#oT1", { opacity: 1 }, 2.8);
+    tl.set("#oT1", { opacity: 0 }, 3.0); tl.set("#oT2", { opacity: 1 }, 3.0);
+    tl.set("#oT2", { opacity: 0 }, 3.2); tl.set("#oT3", { opacity: 1 }, 3.2);
+    tl.fromTo("#oTimerIn", { scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "expo.out" }, 2.6);
+    // casi NADIE la usa
+    tl.fromTo("#oNadie1", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, 3.9);
+    tl.fromTo("#oNadie2", { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: "expo.out" }, 4.16);
+    tl.fromTo("#oNadie2", { x: 0 }, { keyframes: [{ x: 14 }, { x: -12 }, { x: 6 }, { x: 0 }], duration: 0.12, ease: "steps(1)", immediateRender: false }, 4.36);
+    tl.fromTo("#oNadie3", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, 4.6);
+    tl.to("#oNadieIn", { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in" }, 5.36);
+    // REC y tomas
+    tl.set("#oTk46", { opacity: 0 }, 0); tl.set("#oTk47", { opacity: 0 }, 0);
+    tl.set("#oTk45", { opacity: 0 }, 8.96); tl.set("#oTk46", { opacity: 1 }, 8.96);
+    tl.set("#oTk46", { opacity: 0 }, 9.14); tl.set("#oTk47", { opacity: 1 }, 9.14);
+    tl.fromTo("#oTk47", { scale: 1.4 }, { scale: 1, duration: 0.2, ease: "expo.out", immediateRender: false }, 9.14);
+    tl.set("#oRecDot", { opacity: 0.2 }, 9.16); tl.set("#oRecDot", { opacity: 1 }, 9.5);
+    // TRAMPA
+    tl.fromTo("#oTrampaFlash", { opacity: 0.45 }, { opacity: 0, duration: 0.38, ease: "power2.out" }, 11.4);
+    tl.fromTo("#oTrampaIn", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "expo.out" }, 11.42);
+    tl.fromTo("#oTrampaIn", { x: 0 }, { keyframes: [{ x: 18 }, { x: -16 }, { x: 8 }, { x: 0 }], duration: 0.12, ease: "steps(1)", immediateRender: false }, 11.62);
+    // contador y barra de VERDAD
+    tl.fromTo("#oMeterIn", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.18, ease: "power4.out" }, 12.16);
+    const counts = [[12.16, 1], [12.6, 2], [12.9, 3], [13.1, 5], [13.3, 9], [13.5, 17], [13.7, 28], [13.94, 46], [14.2, 63], [14.5, 81], [14.8, 99]];
+    counts.forEach(([t, v]) => tl.set("#oCount", { textContent: String(v) }, t));
+    tl.fromTo("#oBar", { scaleX: 0.04 }, { scaleX: 0.2, duration: 0.6, ease: "power2.out" }, 12.4);
+    tl.to("#oBar", { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, 13.94);
+    // «No soy suficiente» a máquina + sello
+    for (let i = 0; i <= 18; i++) { tl.set("#oQ" + i, { opacity: 0 }, 0); tl.set("#oQ" + i, { opacity: 1 }, 16.44 + i * 0.045); }
+    tl.set("#oStamp", { opacity: 0 }, 0);
+    tl.fromTo("#oStamp", { opacity: 1, scale: 2.4, rotation: -14 }, { scale: 1, rotation: -8, duration: 0.18, ease: "expo.out", immediateRender: false }, 18.9);
+    tl.fromTo("#oQuoteIn", { x: 0 }, { keyframes: [{ x: 10 }, { x: -8 }, { x: 4 }, { x: 0 }], duration: 0.12, ease: "steps(1)", immediateRender: false }, 19.08);
+    // METACOGNICIÓN
+    for (let i = 0; i <= 12; i++) tl.fromTo("#oM" + i, { opacity: 0.0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 20.48 + i * 0.045);
+    tl.fromTo("#oMetaLine", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "expo.out" }, 21.2);
+    // tachado
+    tl.fromTo("#oStrikeIn", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, 24.7);
+    tl.fromTo("#oStrikeLine", { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power3.out" }, 25.94);
+    // distancia
+    for (let i = 0; i <= 5; i++) tl.fromTo("#oD" + i, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, [27.5, 27.78, 28.26, 28.36, 28.98, 29.2][i]);
+    tl.fromTo("#oDistQ", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power4.out" }, 26.5);
+    tl.to("#oDistQ", { y: 330, scale: 0.68, opacity: 0.5, duration: 1.05, ease: "power2.inOut" }, 29.7);
+    // MIEDO y pulsos
+    tl.fromTo("#oTagIn", { scale: 0, rotation: -20 }, { scale: 1, rotation: -7, duration: 0.32, ease: "back.out(1.6)" }, 35.8);
+    [[0, 36.5], [1, 37.15], [2, 37.95]].forEach(([i, t]) => tl.fromTo("#oP" + i, { scale: 0.5, opacity: 0.85, svgOrigin: "520 700" }, { scale: 1.9, opacity: 0, duration: 0.9, ease: "power2.out", svgOrigin: "520 700" }, t));
+    // ?
+    tl.fromTo("#oQmIn", { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "expo.out" }, 40.2);
+    // ecos
+    for (let i = 0; i <= 6; i++) tl.fromTo("#oE" + i, { y: 16, filter: "blur(8px)", autoAlpha: 0 }, { y: 0, filter: "blur(0px)", autoAlpha: [0.95, 0.8, 0.66, 0.52, 0.4, 0.3, 0.22][i], duration: 0.18, ease: "power4.out" }, 42.14 + i * 0.28);
+    for (let i = 0; i <= 6; i++) tl.fromTo("#oE" + i, { x: 0 }, { keyframes: [{ x: 22 * (i % 2 ? 1 : -1) }, { x: -14 * (i % 2 ? 1 : -1) }, { x: 0 }], duration: 0.18, ease: "steps(1)", immediateRender: false }, 44.26);
+    for (let i = 0; i <= 6; i++) tl.to("#oE" + i, { autoAlpha: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 44.9);
+    // final
+    [45.22, 45.42, 45.72, 45.92].forEach((t, i) => tl.fromTo("#oF" + i, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, t));
+    [47.02, 47.22, 47.5, 47.7].forEach((t, i) => tl.fromTo("#oF" + (i + 4), { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" }, t));
+    // destellos y glitches
+    ["#oFlash1", "#oFlash2"].forEach((id, i) => { const t = [19.48, 45.1][i]; tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.in" }, t); tl.to(id, { opacity: 0, duration: 0.28, ease: "power2.out" }, t + 0.08); });
+    [["#oGl1", 9.8], ["#oGl2", 11.38], ["#oGl3", 26.34], ["#oGl4", 41.94], ["#oGl5", 44.24]].forEach(([id, t]) => {
+      tl.set(id, { opacity: 1 }, t); tl.set(id, { opacity: 0.2 }, t + 0.07); tl.set(id, { opacity: 0.9 }, t + 0.12); tl.set(id, { opacity: 0 }, t + 0.2);
+    });
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>

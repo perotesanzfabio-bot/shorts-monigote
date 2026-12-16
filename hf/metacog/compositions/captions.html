@@ -1,0 +1,95 @@
+<template>
+  <style>
+    
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+
+    #root { position: absolute; inset: 0; }
+    .cap { position: absolute; left: 120px; width: 768px; top: 1080px; text-align: center; overflow: visible; }
+    .cap .in { font-family: "Newsreader"; font-weight: 600; font-size: 66px; line-height: 1.12; color: #f2f2f2;
+      text-shadow: 0 0 14px rgba(0,0,0,0.95), 0 3px 4px rgba(0,0,0,0.9); }
+    .cap .w { display: inline-block; }
+    .cap .hot { color: #ff3b3b; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="c0" class="clip cap" data-start="0.12" data-duration="0.46" data-track-index="0"><div class="in" id="c0in"><span class="w" id="c0w0">Hay</span> <span class="w" id="c0w1">una</span> <span class="w" id="c0w2">forma</span></div></div>
+    <div id="c1" class="clip cap" data-start="0.58" data-duration="1.02" data-track-index="0"><div class="in" id="c1in"><span class="w" id="c1w0">de</span> <span class="w" id="c1w1">cortar</span> <span class="w" id="c1w2">el</span> <span class="w hot" id="c1w3">bucle</span></div></div>
+    <div id="c2" class="clip cap" data-start="1.60" data-duration="0.96" data-track-index="0"><div class="in" id="c2in"><span class="w" id="c2w0">de</span> <span class="w" id="c2w1">pensar</span> <span class="w" id="c2w2">demasiado</span></div></div>
+    <div id="c3" class="clip cap" data-start="2.56" data-duration="0.80" data-track-index="0"><div class="in" id="c3in"><span class="w" id="c3w0">en</span> <span class="w hot" id="c3w1">segundos</span></div></div>
+    <div id="c6" class="clip cap" data-start="6.32" data-duration="0.86" data-track-index="0"><div class="in" id="c6in"><span class="w" id="c6w0">a</span> <span class="w" id="c6w1">algo,</span></div></div>
+    <div id="c7" class="clip cap" data-start="7.18" data-duration="1.44" data-track-index="0"><div class="in" id="c7in"><span class="w" id="c7w0">no</span> <span class="w" id="c7w1">solo</span> <span class="w" id="c7w2">lo</span> <span class="w" id="c7w3">recuerdas,</span></div></div>
+    <div id="c8" class="clip cap" data-start="8.62" data-duration="1.26" data-track-index="0"><div class="in" id="c8in"><span class="w" id="c8w0">lo</span> <span class="w" id="c8w1">estás</span> <span class="w hot" id="c8w2">ensayando</span></div></div>
+    <div id="c9" class="clip cap" data-start="9.88" data-duration="0.92" data-track-index="0"><div class="in" id="c9in"><span class="w" id="c9w0">y</span> <span class="w" id="c9w1">tu</span> <span class="w" id="c9w2">cerebro</span></div></div>
+    <div id="c10" class="clip cap" data-start="10.80" data-duration="1.32" data-track-index="0"><div class="in" id="c10in"><span class="w" id="c10w0">tiene</span> <span class="w" id="c10w1">una</span> <span class="w hot" id="c10w2">trampa.</span></div></div>
+    <div id="c11" class="clip cap" data-start="12.12" data-duration="0.88" data-track-index="0"><div class="in" id="c11in"><span class="w" id="c11w0">Cuanto</span> <span class="w" id="c11w1">más</span> <span class="w" id="c11w2">repites</span></div></div>
+    <div id="c12" class="clip cap" data-start="13.00" data-duration="0.90" data-track-index="0"><div class="in" id="c12in"><span class="w" id="c12w0">una</span> <span class="w" id="c12w1">idea,</span></div></div>
+    <div id="c13" class="clip cap" data-start="13.90" data-duration="0.92" data-track-index="0"><div class="in" id="c13in"><span class="w" id="c13w0">más</span> <span class="w hot" id="c13w1">verdad</span> <span class="w" id="c13w2">te</span></div></div>
+    <div id="c14" class="clip cap" data-start="14.82" data-duration="0.74" data-track-index="0"><div class="in" id="c14in"><span class="w" id="c14w0">parece.</span></div></div>
+    <div id="c22" class="clip cap" data-start="23.04" data-duration="0.94" data-track-index="0"><div class="in" id="c22in"><span class="w" id="c22w0">que</span> <span class="w" id="c22w1">piensas.</span></div></div>
+    <div id="c23" class="clip cap" data-start="23.98" data-duration="0.68" data-track-index="0"><div class="in" id="c23in"><span class="w" id="c23w0">Uno,</span></div></div>
+    <div id="c30" class="clip cap" data-start="30.80" data-duration="0.90" data-track-index="0"><div class="in" id="c30in"><span class="w" id="c30w0">Esa</span> <span class="w hot" id="c30w1">distancia</span> <span class="w" id="c30w2">lo</span></div></div>
+    <div id="c31" class="clip cap" data-start="31.70" data-duration="1.06" data-track-index="0"><div class="in" id="c31in"><span class="w" id="c31w0">cambia</span> <span class="w hot" id="c31w1">todo.</span></div></div>
+    <div id="c32" class="clip cap" data-start="32.76" data-duration="0.76" data-track-index="0"><div class="in" id="c32in"><span class="w" id="c32w0">Dos,</span></div></div>
+    <div id="c33" class="clip cap" data-start="33.52" data-duration="0.58" data-track-index="0"><div class="in" id="c33in"><span class="w" id="c33w0">nombra</span> <span class="w" id="c33w1">lo</span> <span class="w" id="c33w2">que</span></div></div>
+    <div id="c34" class="clip cap" data-start="34.10" data-duration="0.84" data-track-index="0"><div class="in" id="c34in"><span class="w hot" id="c34w0">sientes.</span></div></div>
+    <div id="c35" class="clip cap" data-start="34.94" data-duration="0.84" data-track-index="0"><div class="in" id="c35in"><span class="w" id="c35w0">Casi</span> <span class="w" id="c35w1">siempre</span> <span class="w" id="c35w2">es</span></div></div>
+    <div id="c36" class="clip cap" data-start="35.78" data-duration="0.60" data-track-index="0"><div class="in" id="c36in"><span class="w hot" id="c36w0">miedo.</span></div></div>
+    <div id="c37" class="clip cap" data-start="36.38" data-duration="1.34" data-track-index="0"><div class="in" id="c37in"><span class="w" id="c37w0">Ponerle</span> <span class="w" id="c37w1">nombre</span> <span class="w hot" id="c37w2">calma</span></div></div>
+    <div id="c38" class="clip cap" data-start="37.72" data-duration="0.90" data-track-index="0"><div class="in" id="c38in"><span class="w" id="c38w0">a</span> <span class="w" id="c38w1">tu</span> <span class="w" id="c38w2">cerebro.</span></div></div>
+    <div id="c39" class="clip cap" data-start="38.62" data-duration="0.64" data-track-index="0"><div class="in" id="c39in"><span class="w" id="c39w0">Tres,</span></div></div>
+    <div id="c40" class="clip cap" data-start="39.26" data-duration="0.90" data-track-index="0"><div class="in" id="c40in"><span class="w hot" id="c40w0">pregúntate.</span></div></div>
+    <div id="c41" class="clip cap" data-start="40.16" data-duration="0.64" data-track-index="0"><div class="in" id="c41in"><span class="w" id="c41w0">¿De</span> <span class="w hot" id="c41w1">verdad</span> <span class="w" id="c41w2">no</span></div></div>
+    <div id="c42" class="clip cap" data-start="40.80" data-duration="1.22" data-track-index="0"><div class="in" id="c42in"><span class="w" id="c42w0">soy</span> <span class="w hot" id="c42w1">suficiente?</span></div></div>
+    <div id="c43" class="clip cap" data-start="42.02" data-duration="0.30" data-track-index="0"><div class="in" id="c43in"><span class="w" id="c43w0">O</span> <span class="w" id="c43w1">me</span> <span class="w" id="c43w2">lo</span></div></div>
+    <div id="c44" class="clip cap" data-start="42.32" data-duration="1.00" data-track-index="0"><div class="in" id="c44in"><span class="w" id="c44w0">he</span> <span class="w" id="c44w1">repetido</span> <span class="w" id="c44w2">tantas</span></div></div>
+    <div id="c45" class="clip cap" data-start="43.32" data-duration="0.66" data-track-index="0"><div class="in" id="c45in"><span class="w" id="c45w0">veces</span> <span class="w" id="c45w1">que</span> <span class="w" id="c45w2">me</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#c0in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 0.12);
+    tl.fromTo("#c1w3", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 1.32);
+    tl.fromTo("#c1in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 0.58);
+    tl.fromTo("#c2in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 1.60);
+    tl.fromTo("#c3w1", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 2.94);
+    tl.fromTo("#c3in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 2.56);
+    tl.fromTo("#c6in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 6.32);
+    tl.fromTo("#c7in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 7.18);
+    tl.fromTo("#c8w2", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 9.14);
+    tl.fromTo("#c8in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 8.62);
+    tl.fromTo("#c9in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 9.88);
+    tl.fromTo("#c10w2", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 11.42);
+    tl.fromTo("#c10in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 10.80);
+    tl.fromTo("#c11in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 12.12);
+    tl.fromTo("#c12in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 13.00);
+    tl.fromTo("#c13w1", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 14.24);
+    tl.fromTo("#c13in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 13.90);
+    tl.fromTo("#c14in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 14.82);
+    tl.fromTo("#c22in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 23.04);
+    tl.fromTo("#c23in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 23.98);
+    tl.fromTo("#c30w1", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 31.02);
+    tl.fromTo("#c30in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 30.80);
+    tl.fromTo("#c31w1", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 32.20);
+    tl.fromTo("#c31in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 31.70);
+    tl.fromTo("#c32in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 32.76);
+    tl.fromTo("#c33in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 33.52);
+    tl.fromTo("#c34w0", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 34.14);
+    tl.fromTo("#c34in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 34.10);
+    tl.fromTo("#c35in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 34.94);
+    tl.fromTo("#c36w0", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 35.82);
+    tl.fromTo("#c36in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 35.78);
+    tl.fromTo("#c37w2", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 37.12);
+    tl.fromTo("#c37in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 36.38);
+    tl.fromTo("#c38in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 37.72);
+    tl.fromTo("#c39in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 38.62);
+    tl.fromTo("#c40w0", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 39.30);
+    tl.fromTo("#c40in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 39.26);
+    tl.fromTo("#c41w1", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 40.30);
+    tl.fromTo("#c41in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 40.16);
+    tl.fromTo("#c42w1", { scale: 1.25, color: "#f2f2f2" }, { scale: 1, color: "#ff3b3b", duration: 0.2, ease: "expo.out", immediateRender: false }, 41.04);
+    tl.fromTo("#c42in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 40.80);
+    tl.fromTo("#c43in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 42.02);
+    tl.fromTo("#c44in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 42.32);
+    tl.fromTo("#c45in", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power4.out" }, 43.32);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
