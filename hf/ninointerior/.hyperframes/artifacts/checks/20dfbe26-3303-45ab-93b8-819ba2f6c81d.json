@@ -1,0 +1,1412 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 30,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 27 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s01\"> is a timeline element that contains nested <div id=\"s01-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s01",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s01\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s02\"> is a timeline element that contains nested <div id=\"s02-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s02",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s02\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s03\"> is a timeline element that contains nested <div id=\"s03-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s03",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s03\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s04\"> is a timeline element that contains nested <div id=\"s04-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s04",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s04\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s05\"> is a timeline element that contains nested <div id=\"s05-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s05",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s05\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s06\"> is a timeline element that contains nested <div id=\"s06-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s06",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s06\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s07\"> is a timeline element that contains nested <div id=\"s07-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s07",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s07\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s08\"> is a timeline element that contains nested <div id=\"s08-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s08",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s08\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s09\"> is a timeline element that contains nested <div id=\"s09-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s09",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s09\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s10\"> is a timeline element that contains nested <div id=\"s10-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s10",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s10\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s11\"> is a timeline element that contains nested <div id=\"s11-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s11",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s11\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s12\"> is a timeline element that contains nested <div id=\"s12-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s12",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s12\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s13\"> is a timeline element that contains nested <div id=\"s13-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s13",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s13\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s14\"> is a timeline element that contains nested <div id=\"s14-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s14",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s14\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s15\"> is a timeline element that contains nested <div id=\"s15-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s15",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s15\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s16\"> is a timeline element that contains nested <div id=\"s16-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s16",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s16\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s17\"> is a timeline element that contains nested <div id=\"s17-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s17",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s17\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s18\"> is a timeline element that contains nested <div id=\"s18-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s18",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s18\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s19\"> is a timeline element that contains nested <div id=\"s19-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s19",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s19\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s20\"> is a timeline element that contains nested <div id=\"s20-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s20",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s20\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s21\"> is a timeline element that contains nested <div id=\"s21-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s21",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s21\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s22\"> is a timeline element that contains nested <div id=\"s22-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s22",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s22\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s23\"> is a timeline element that contains nested <div id=\"s23-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s23",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s23\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s24\"> is a timeline element that contains nested <div id=\"s24-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s24",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s24\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s25\"> is a timeline element that contains nested <div id=\"s25-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s25",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s25\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s26\"> is a timeline element that contains nested <div id=\"s26-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s26",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s26\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"s27\"> is a timeline element that contains nested <div id=\"s27-cam\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#s27",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"s27\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 34 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/compositions/captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 24 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/shorts-monigote/hf/ninointerior/compositions/overlays.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 10,
+    "findings": [
+      {
+        "selector": "#oAgeIn > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 371.38,
+          "y": 961,
+          "width": 85.5,
+          "height": 300
+        },
+        "time": 2.289,
+        "rect": {
+          "left": 371.38,
+          "top": 961,
+          "right": 456.88,
+          "bottom": 1261,
+          "width": 85.5,
+          "height": 300
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "5",
+        "message": "<div> \"5\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.289,
+        "lastSeen": 2.289,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.289
+        ]
+      },
+      {
+        "selector": "#captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-composition-id": "captions",
+          "data-start": "0",
+          "data-track-index": "2",
+          "data-track-kind": "captions",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-hf-authored-duration": "41.2"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 156.75,
+          "y": 1082.95,
+          "width": 694.79,
+          "height": 66.1
+        },
+        "time": 6.867,
+        "rect": {
+          "left": 156.75,
+          "top": 1082.95,
+          "right": 851.54,
+          "bottom": 1149.05,
+          "width": 694.79,
+          "height": 66.1
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "esfuerzo y competición,",
+        "message": "<div> \"esfuerzo y competición,\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.867,
+        "lastSeen": 16.022,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.867,
+          16.022
+        ]
+      },
+      {
+        "selector": "#oH1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 218.05,
+          "y": 973,
+          "width": 571.9,
+          "height": 228
+        },
+        "time": 20.6,
+        "rect": {
+          "left": 218.05,
+          "top": 973,
+          "right": 789.95,
+          "bottom": 1201,
+          "width": 571.9,
+          "height": 228
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Superman",
+        "message": "<span> \"Superman\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.6,
+        "lastSeen": 20.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.6
+        ]
+      },
+      {
+        "selector": "#oQueIn > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 308.77,
+          "y": 939,
+          "width": 390.45,
+          "height": 318
+        },
+        "time": 38.911,
+        "rect": {
+          "left": 308.77,
+          "top": 939,
+          "right": 699.22,
+          "bottom": 1257,
+          "width": 390.45,
+          "height": 318
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿Qué era lo ? tuyo",
+        "message": "<div> \"¿Qué era lo ? tuyo\" is outside the safe area: Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 38.911,
+        "lastSeen": 38.911,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          38.911
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 2.289,
+        "selector": "#s02-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -27.38,
+          "top": -27.26,
+          "right": 1107.38,
+          "bottom": 1990.09,
+          "width": 1134.76,
+          "height": 2017.34
+        },
+        "containerSelector": "#s02",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 27.38,
+          "right": 27.38,
+          "top": 27.26,
+          "bottom": 70.09
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -27.38,
+          "y": -27.26,
+          "width": 1134.76,
+          "height": 2017.34
+        },
+        "firstSeen": 2.289,
+        "lastSeen": 2.289,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.289
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 6.867,
+        "selector": "#s05-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -44.13,
+          "top": -52.3,
+          "right": 1109.42,
+          "bottom": 1998.45,
+          "width": 1153.55,
+          "height": 2050.75
+        },
+        "containerSelector": "#s05",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 44.13,
+          "right": 29.42,
+          "top": 52.3,
+          "bottom": 78.45
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -44.13,
+          "y": -52.3,
+          "width": 1153.55,
+          "height": 2050.75
+        },
+        "firstSeen": 6.867,
+        "lastSeen": 6.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.867
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.444,
+        "selector": "#s09-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -6.58,
+          "top": -5.01,
+          "right": 1082.82,
+          "bottom": 1931.69,
+          "width": 1089.4,
+          "height": 1936.7
+        },
+        "containerSelector": "#s09",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 6.58,
+          "right": 2.82,
+          "top": 5.01,
+          "bottom": 11.69
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -6.58,
+          "y": -5.01,
+          "width": 1089.4,
+          "height": 1936.7
+        },
+        "firstSeen": 11.444,
+        "lastSeen": 11.444,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.444
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 16.022,
+        "selector": "#s11-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -68.55,
+          "top": -66.47,
+          "right": 1136.08,
+          "bottom": 2075.1,
+          "width": 1204.63,
+          "height": 2141.57
+        },
+        "containerSelector": "#s11",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 68.55,
+          "right": 56.08,
+          "top": 66.47,
+          "bottom": 155.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -68.55,
+          "y": -66.47,
+          "width": 1204.63,
+          "height": 2141.57
+        },
+        "firstSeen": 16.022,
+        "lastSeen": 16.022,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.022
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 20.6,
+        "selector": "#s15-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -23.33,
+          "top": -29.03,
+          "right": 1103.33,
+          "bottom": 1973.91,
+          "width": 1126.66,
+          "height": 2002.94
+        },
+        "containerSelector": "#s15",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 23.33,
+          "right": 23.33,
+          "top": 29.03,
+          "bottom": 53.91
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -23.33,
+          "y": -29.03,
+          "width": 1126.66,
+          "height": 2002.94
+        },
+        "firstSeen": 20.6,
+        "lastSeen": 20.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.6
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 25.178,
+        "selector": "#s19-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -15.03,
+          "top": -17.82,
+          "right": 1090.02,
+          "bottom": 1946.73,
+          "width": 1105.06,
+          "height": 1964.54
+        },
+        "containerSelector": "#s19",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 15.03,
+          "right": 10.02,
+          "top": 17.82,
+          "bottom": 26.73
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -15.03,
+          "y": -17.82,
+          "width": 1105.06,
+          "height": 1964.54
+        },
+        "firstSeen": 25.178,
+        "lastSeen": 25.178,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          25.178
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 29.756,
+        "selector": "#s20-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -89.75,
+          "top": -159.55,
+          "right": 1169.75,
+          "bottom": 2079.55,
+          "width": 1259.5,
+          "height": 2239.1
+        },
+        "containerSelector": "#s20",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 89.75,
+          "right": 89.75,
+          "top": 159.55,
+          "bottom": 159.55
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -89.75,
+          "y": -159.55,
+          "width": 1259.5,
+          "height": 2239.1
+        },
+        "firstSeen": 29.756,
+        "lastSeen": 29.756,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.756
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 34.333,
+        "selector": "#s23-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -62.75,
+          "top": -78.09,
+          "right": 1142.75,
+          "bottom": 2065.02,
+          "width": 1205.5,
+          "height": 2143.1
+        },
+        "containerSelector": "#s23",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 62.75,
+          "right": 62.75,
+          "top": 78.09,
+          "bottom": 145.02
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -62.75,
+          "y": -78.09,
+          "width": 1205.5,
+          "height": 2143.1
+        },
+        "firstSeen": 34.333,
+        "lastSeen": 34.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 38.911,
+        "selector": "#s26-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -39.37,
+          "top": -34.99,
+          "right": 1119.37,
+          "bottom": 2024.98,
+          "width": 1158.73,
+          "height": 2059.97
+        },
+        "containerSelector": "#s26",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 39.37,
+          "right": 39.37,
+          "top": 34.99,
+          "bottom": 104.98
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -39.37,
+          "y": -34.99,
+          "width": 1158.73,
+          "height": 2059.97
+        },
+        "firstSeen": 38.911,
+        "lastSeen": 38.911,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          38.911
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 41.167,
+        "selector": "#s27-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -63.44,
+          "top": -65.79,
+          "right": 1122.29,
+          "bottom": 2042.18,
+          "width": 1185.73,
+          "height": 2107.97
+        },
+        "containerSelector": "#s27",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 63.44,
+          "right": 42.29,
+          "top": 65.79,
+          "bottom": 122.18
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -63.44,
+          "y": -65.79,
+          "width": 1185.73,
+          "height": 2107.97
+        },
+        "firstSeen": 41.167,
+        "lastSeen": 41.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          41.167
+        ]
+      }
+    ],
+    "duration": 41.2,
+    "samples": [
+      2.289,
+      6.867,
+      11.444,
+      16.022,
+      20.6,
+      25.178,
+      29.756,
+      34.333,
+      38.911,
+      41.167
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 14,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.289,
+      11.444,
+      20.6,
+      29.756,
+      38.911
+    ],
+    "checked": 15,
+    "passed": 15
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"LO QUE TE HACÍA SENTIR VIVO\" (6 words) is on screen 1.37 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "LO QUE TE HACÍA SENTIR VIVO",
+        "selector": "#oHookIn > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 214.02,
+          "y": 961,
+          "width": 579.96,
+          "height": 271.75
+        },
+        "time": 0,
+        "words": 6,
+        "seconds": 1.369,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 272
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 272
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 272
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 272
+          },
+          {
+            "time": 0.874,
+            "opacity": 1,
+            "heightPx": 272
+          },
+          {
+            "time": 0.999,
+            "opacity": 1,
+            "heightPx": 272
+          },
+          {
+            "time": 1.124,
+            "opacity": 1,
+            "heightPx": 273
+          },
+          {
+            "time": 1.248,
+            "opacity": 1,
+            "heightPx": 272
+          },
+          {
+            "time": 1.373,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.498,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.623,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"REW\" (1 word) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "REW",
+        "selector": "#oRew1Hud > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 242,
+          "y": 296,
+          "width": 90.47000000000003,
+          "height": 69
+        },
+        "time": 1.404,
+        "words": 1,
+        "seconds": 0.297,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 1.124,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.248,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.373,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.498,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 1.623,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 1.748,
+            "opacity": 0.25,
+            "heightPx": 69
+          },
+          {
+            "time": 1.873,
+            "opacity": 1,
+            "heightPx": 69
+          },
+          {
+            "time": 1.998,
+            "opacity": 1,
+            "heightPx": 69
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"¿QUÉ ERA LO TUYO?\" (4 words) is on screen 1.06 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "¿QUÉ ERA LO TUYO?",
+        "selector": "#oQueIn > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/overlays.html",
+        "bbox": {
+          "x": 308.02,
+          "y": 938.4,
+          "width": 391.94000000000005,
+          "height": 319.20000000000016
+        },
+        "time": 38.508,
+        "words": 4,
+        "seconds": 1.061,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 38.204,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.328,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.453,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.578,
+            "opacity": 0.99,
+            "heightPx": 319
+          },
+          {
+            "time": 38.703,
+            "opacity": 1,
+            "heightPx": 318
+          },
+          {
+            "time": 38.828,
+            "opacity": 1,
+            "heightPx": 318
+          },
+          {
+            "time": 38.953,
+            "opacity": 1,
+            "heightPx": 318
+          },
+          {
+            "time": 39.078,
+            "opacity": 1,
+            "heightPx": 319
+          },
+          {
+            "time": 39.202,
+            "opacity": 1,
+            "heightPx": 318
+          },
+          {
+            "time": 39.327,
+            "opacity": 1,
+            "heightPx": 318
+          },
+          {
+            "time": 39.452,
+            "opacity": 1,
+            "heightPx": 318
+          },
+          {
+            "time": 39.577,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.702,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.827,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 330
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

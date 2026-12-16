@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "purpose": "project_selected_audio",
+  "catalog_sha256": "83e5eae2452b5010e8b62eceeacefddfd28aba5fc85f976f788ddb9d3497fdf6",
+  "assets": [
+    {
+      "id": "antum-fire-fire-1",
+      "title": "fire 1",
+      "kind": "sfx",
+      "category": "fire",
+      "tags": [
+        "fire",
+        "ambience-bed"
+      ],
+      "author": "AntumDeluge",
+      "source_id": "antum-fire",
+      "source_url": "https://opengameart.org/content/fire-crackling",
+      "original_filename": "fire-1.wav",
+      "original_sha256": "26702de8a195bcbafeae72034861d875a1b7917168a25106f4e1957ecdddf7e5",
+      "sha256": "26702de8a195bcbafeae72034861d875a1b7917168a25106f4e1957ecdddf7e5",
+      "canonical_pcm_sha256": "8b101c5c7fd581365bf70f27be1233fb500741eea7d93dbecd96881d54fdc702",
+      "duration": 2.870612,
+      "sample_rate": 44100,
+      "channels": 1,
+      "bytes": 253232,
+      "path": "audio/antum-fire/fire-1.wav",
+      "roles": [
+        "environment-bed"
+      ],
+      "loopable_from_source": false,
+      "source_role": "ambience-bed",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/antum-fire/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Fire Crackling - AntumDeluge (https://opengameart.org/content/fire-crackling), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B8"
+      ]
+    },
+    {
+      "id": "owlish-home-202-camera-camera-01",
+      "title": "Camera 01",
+      "kind": "sfx",
+      "category": "camera-foley",
+      "tags": [
+        "camera-foley",
+        "one-shot"
+      ],
+      "author": "OwlishMedia",
+      "source_id": "owlish-home-202",
+      "source_url": "https://opengameart.org/content/202-more-sound-effects",
+      "original_filename": "Camera/Camera_01.wav",
+      "original_sha256": "eaef1eb4e6bb310ef9cacec1afcc60214c1f6622c1f3a18633c260ad2db8ca0b",
+      "sha256": "eaef1eb4e6bb310ef9cacec1afcc60214c1f6622c1f3a18633c260ad2db8ca0b",
+      "canonical_pcm_sha256": "2874de6b5d7d2de74bfd0f34a8b0dce4ed07065bad8033374e3d997a57e2bdb0",
+      "duration": 0.47771,
+      "sample_rate": 44100,
+      "channels": 1,
+      "bytes": 52764,
+      "path": "audio/owlish-home-202/Camera/Camera_01.wav",
+      "roles": [],
+      "loopable_from_source": false,
+      "source_role": "one-shot",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/owlish-home-202/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "202 More Sound Effects - OwlishMedia (https://opengameart.org/content/202-more-sound-effects), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": []
+    },
+    {
+      "id": "owlish-home-202-camera-camera-03",
+      "title": "Camera 03",
+      "kind": "sfx",
+      "category": "camera-foley",
+      "tags": [
+        "camera-foley",
+        "one-shot"
+      ],
+      "author": "OwlishMedia",
+      "source_id": "owlish-home-202",
+      "source_url": "https://opengameart.org/content/202-more-sound-effects",
+      "original_filename": "Camera/Camera_03.wav",
+      "original_sha256": "ee6e8553eeabee88288c778e5882b0de425614364deb36a46b5ef50c1ef69730",
+      "sha256": "ee6e8553eeabee88288c778e5882b0de425614364deb36a46b5ef50c1ef69730",
+      "canonical_pcm_sha256": "3cc77e0a6102a0f08f101a3ea4e4e0073acd73aa918a6343a40af9d425b02b49",
+      "duration": 1.908776,
+      "sample_rate": 44100,
+      "channels": 1,
+      "bytes": 178984,
+      "path": "audio/owlish-home-202/Camera/Camera_03.wav",
+      "roles": [],
+      "loopable_from_source": false,
+      "source_role": "one-shot",
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass"
+      },
+      "review_note": "Source-description and source-filename category only; no invented detailed action labels. Level and timing must be auditioned in the destination shot.",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/owlish-home-202/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "202 More Sound Effects - OwlishMedia (https://opengameart.org/content/202-more-sound-effects), CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Original audio unchanged.",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "style_hints": []
+    },
+    {
+      "id": "kenney-interface-click-003",
+      "title": "Click 003",
+      "kind": "sfx",
+      "category": "ui-feedback",
+      "tags": [
+        "click",
+        "diagram",
+        "interface",
+        "反馈",
+        "提示音"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-interface",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "path": "audio/kenney-interface/click_003.ogg",
+      "sha256": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292",
+      "original_sha256": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292",
+      "original_filename": "click_003.ogg",
+      "canonical_pcm_sha256": "7ec49b8b02d062229008f481ccf6bd6c68f1599366ddd6ae3cd52e1bdf4e6d13",
+      "duration": 0.010023,
+      "sample_rate": 44100,
+      "channels": 1,
+      "bytes": 4371,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-interface/original-license-1.txt",
+          "evidence/kenney-interface/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "Interface Sounds — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": -1.44,
+        "rms_dbfs": -14.58,
+        "near_full_scale_samples": 0
+      },
+      "roles": [
+        "diagram-feedback"
+      ],
+      "style_hints": [
+        "B1",
+        "B3",
+        "B7",
+        "B9"
+      ]
+    },
+    {
+      "id": "kenney-rpg-metal-click",
+      "title": "Metal Click",
+      "kind": "sfx",
+      "category": "metal-prop",
+      "tags": [
+        "metal",
+        "prop",
+        "道具",
+        "金属"
+      ],
+      "author": "Kenney",
+      "source_id": "kenney-rpg",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "path": "audio/kenney-rpg/metalClick.ogg",
+      "sha256": "9851a69d0c613e13bceef08060ecc4148f098ef487927cbebe270d642398a3b3",
+      "original_sha256": "9851a69d0c613e13bceef08060ecc4148f098ef487927cbebe270d642398a3b3",
+      "original_filename": "metalClick.ogg",
+      "canonical_pcm_sha256": "2ee9347e589ed7017ed7cb7582001a8b72daa24255edffb01059cf506d52c0c7",
+      "duration": 0.445833,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bytes": 13615,
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "evidence_paths": [
+          "licenses/CC0-1.0-legalcode.html.txt",
+          "evidence/kenney-rpg/original-license-1.txt",
+          "evidence/kenney-rpg/acquisition.json"
+        ],
+        "attribution_required": false,
+        "attribution": "RPG Audio — Kenney (CC0 1.0)",
+        "commercial_use": true,
+        "redistribution": true,
+        "modifications_allowed": true
+      },
+      "modifications": [],
+      "verified_at": "2026-11-14",
+      "qa": {
+        "decode": "pass",
+        "peak_dbfs": -5.1,
+        "rms_dbfs": -32.03,
+        "near_full_scale_samples": 0
+      },
+      "roles": [
+        "metal-contact"
+      ],
+      "style_hints": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "antum-fire",
+      "title": "Fire Crackling",
+      "author": "AntumDeluge",
+      "source_url": "https://opengameart.org/content/fire-crackling",
+      "license_id": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_declaration_urls": [
+        "http://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "retrieved_at": "2026-11-14T07:06:41.426108+00:00",
+      "description": "A popping and crackling fireplace. Details: Format: Vorbis Container: OGG Bit rate: 46k Sample rate: 44100Hz Channels: 1 Format: PCM/WAV (uncompressed) Licensing: Creative Commons Zero (CC0) Permanent link: https://opengameart.org/node/16327",
+      "attribution_notice": "",
+      "license_declaration": "License(s): CC0",
+      "downloads": [
+        {
+          "url": "https://opengameart.org/sites/default/files/fire-1_0.ogg",
+          "filename": "fire-1_0.ogg",
+          "sha256": "f922929805bc6afdf0a35727fa3998033db544c1b6f62ed3aeab94341ed6ddeb",
+          "bytes": 22784
+        },
+        {
+          "url": "https://opengameart.org/sites/default/files/fire-1.wav",
+          "filename": "fire-1.wav",
+          "sha256": "26702de8a195bcbafeae72034861d875a1b7917168a25106f4e1957ecdddf7e5",
+          "bytes": 253232
+        }
+      ],
+      "download_url": "https://opengameart.org/sites/default/files/fire-1_0.ogg",
+      "source_page_sha256": "a927e0afcfbb01761fe91cee50982b7cd0dfa4990c6bca5617ad60ac69b6398e",
+      "evidence_paths": [
+        "licenses/CC0-1.0-legalcode.html.txt",
+        "evidence/antum-fire/acquisition.json"
+      ]
+    },
+    {
+      "id": "owlish-home-202",
+      "title": "202 More Sound Effects",
+      "author": "OwlishMedia",
+      "source_url": "https://opengameart.org/content/202-more-sound-effects",
+      "license_id": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_declaration_urls": [
+        "http://creativecommons.org/publicdomain/zero/1.0/"
+      ],
+      "retrieved_at": "2026-11-14T07:06:32.242612+00:00",
+      "description": "I recorded some more sounds around my home. Included: Camera sounds Cloth sounds Drinking water sounds Keys, locking and unlocking, opening doors Kitchen items and appliances Coins and money Paper, scissors, masking tape, stapler Phone Plastic crinkling Velcro Fidget spinner Nasal spray pump",
+      "attribution_notice": "",
+      "license_declaration": "License(s): CC0",
+      "downloads": [
+        {
+          "url": "https://opengameart.org/sites/default/files/MoreSounds.zip",
+          "filename": "MoreSounds.zip",
+          "sha256": "9428c1437137d9ea06ba94e13da12488d4c57990a1c32d83db9e7707e69fb3af",
+          "bytes": 14937403
+        }
+      ],
+      "download_url": "https://opengameart.org/sites/default/files/MoreSounds.zip",
+      "source_page_sha256": "f6d6d9c55cf004fd9b0782e5171104466f8fadf9e1dca6f9802f86583c6c69e2",
+      "evidence_paths": [
+        "licenses/CC0-1.0-legalcode.html.txt",
+        "evidence/owlish-home-202/acquisition.json"
+      ]
+    },
+    {
+      "id": "kenney-interface",
+      "title": "Interface Sounds",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets/interface-sounds",
+      "download_url": "https://kenney.nl/download/6173736574732f696e746572666163652d736f756e6473/84873ce76aebba253661deaa156b7d1c3a7b035fece19a90c4eaab0f0e8e5b47?expires=1794639049",
+      "license_spdx": "CC0-1.0",
+      "verified_at": "2026-11-14",
+      "archive_sha256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232",
+      "archive_bytes": 834536,
+      "source_page_sha256": "e7cc3dfbaa28b3d2563a4ce9c24e862a959015905ae24b3e5cc1c4c08ed54382",
+      "note": "Download signatures may expire; use the source page. Original audio bytes retained. Web snapshots are inert text.",
+      "license_id": "CC0-1.0",
+      "evidence_paths": [
+        "licenses/CC0-1.0-legalcode.html.txt",
+        "evidence/kenney-interface/original-license-1.txt",
+        "evidence/kenney-interface/acquisition.json"
+      ]
+    },
+    {
+      "id": "kenney-rpg",
+      "title": "RPG Audio",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets/rpg-audio",
+      "download_url": "https://kenney.nl/download/6173736574732f7270672d617564696f/078b3986e98a32f978d652ae77c61e7662e5630299251160188db11db33e5eff?expires=1794639049",
+      "license_spdx": "CC0-1.0",
+      "verified_at": "2026-11-14",
+      "archive_sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+      "archive_bytes": 964837,
+      "source_page_sha256": "f7dab478d045be8d5083c514d63860e9dd3c37db08d3a99baf1114381cd87ecf",
+      "note": "Download signatures may expire; use the source page. Original audio bytes retained. Web snapshots are inert text.",
+      "license_id": "CC0-1.0",
+      "evidence_paths": [
+        "licenses/CC0-1.0-legalcode.html.txt",
+        "evidence/kenney-rpg/original-license-1.txt",
+        "evidence/kenney-rpg/acquisition.json"
+      ]
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "licenses/CC0-1.0-legalcode.html.txt",
+      "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+    },
+    {
+      "path": "evidence/antum-fire/acquisition.json",
+      "sha256": "4b8b7f1016e780ac502e7d978f35378891ec0c48245ad7bf9b73513187ce2d8f"
+    },
+    {
+      "path": "evidence/owlish-home-202/acquisition.json",
+      "sha256": "945262cb9be63059f72567aa6a4e37b4cef52a9ab647132ab33c526f83ac3eb6"
+    },
+    {
+      "path": "evidence/kenney-interface/original-license-1.txt",
+      "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9"
+    },
+    {
+      "path": "evidence/kenney-interface/acquisition.json",
+      "sha256": "8d194a2b1223cd00c62b564861a31fb92594bd9437b7f070d16237ffdbb41499"
+    },
+    {
+      "path": "evidence/kenney-rpg/original-license-1.txt",
+      "sha256": "5735dfd72cb64cbbceda4ebc00c380c41ca680edb82ff153aa7c9ab97614c539"
+    },
+    {
+      "path": "evidence/kenney-rpg/acquisition.json",
+      "sha256": "df97ca5836684f7dd9fc1274aecfde86bb158f409969e21a9a0f644c29bef6f2"
+    }
+  ],
+  "required_credits_path": "CREDITS.md",
+  "files": [
+    {
+      "path": "audio/antum-fire/fire-1.wav",
+      "sha256": "26702de8a195bcbafeae72034861d875a1b7917168a25106f4e1957ecdddf7e5",
+      "bytes": 253232,
+      "role": "audio"
+    },
+    {
+      "path": "licenses/CC0-1.0-legalcode.html.txt",
+      "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726",
+      "bytes": 32223,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/antum-fire/acquisition.json",
+      "sha256": "4b8b7f1016e780ac502e7d978f35378891ec0c48245ad7bf9b73513187ce2d8f",
+      "bytes": 1364,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/owlish-home-202/Camera/Camera_01.wav",
+      "sha256": "eaef1eb4e6bb310ef9cacec1afcc60214c1f6622c1f3a18633c260ad2db8ca0b",
+      "bytes": 52764,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/owlish-home-202/acquisition.json",
+      "sha256": "945262cb9be63059f72567aa6a4e37b4cef52a9ab647132ab33c526f83ac3eb6",
+      "bytes": 1223,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/owlish-home-202/Camera/Camera_03.wav",
+      "sha256": "ee6e8553eeabee88288c778e5882b0de425614364deb36a46b5ef50c1ef69730",
+      "bytes": 178984,
+      "role": "audio"
+    },
+    {
+      "path": "audio/kenney-interface/click_003.ogg",
+      "sha256": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292",
+      "bytes": 4371,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/kenney-interface/original-license-1.txt",
+      "sha256": "f7966c773bbed0eca6a9c75081c44a178b38eae112724dbb5fdfbd4192d118a9",
+      "bytes": 574,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/kenney-interface/acquisition.json",
+      "sha256": "8d194a2b1223cd00c62b564861a31fb92594bd9437b7f070d16237ffdbb41499",
+      "bytes": 718,
+      "role": "license_evidence"
+    },
+    {
+      "path": "audio/kenney-rpg/metalClick.ogg",
+      "sha256": "9851a69d0c613e13bceef08060ecc4148f098ef487927cbebe270d642398a3b3",
+      "bytes": 13615,
+      "role": "audio"
+    },
+    {
+      "path": "evidence/kenney-rpg/original-license-1.txt",
+      "sha256": "5735dfd72cb64cbbceda4ebc00c380c41ca680edb82ff153aa7c9ab97614c539",
+      "bytes": 478,
+      "role": "license_evidence"
+    },
+    {
+      "path": "evidence/kenney-rpg/acquisition.json",
+      "sha256": "df97ca5836684f7dd9fc1274aecfde86bb158f409969e21a9a0f644c29bef6f2",
+      "bytes": 684,
+      "role": "license_evidence"
+    },
+    {
+      "path": "CREDITS.md",
+      "sha256": "f877a9c4347621c6353876763dc94914bee0c6f31f1a29ee5bdc2da63168d701",
+      "bytes": 1307,
+      "role": "credits"
+    }
+  ]
+}
