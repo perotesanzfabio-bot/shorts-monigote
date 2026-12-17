@@ -1,0 +1,161 @@
+<template>
+  <style>
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+    @font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .t { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .full { position: absolute; inset: 0; }
+    .lg { font-family: "League Gothic"; font-weight: 400; text-transform: uppercase; line-height: 0.92; color: #f2f2f2;
+      text-shadow: 0 0 24px rgba(0,0,0,0.9), 0 6px 10px rgba(0,0,0,0.9); }
+    .nr { font-family: "Newsreader"; font-weight: 600; color: #f2f2f2; line-height: 1.1; text-shadow: 0 0 16px rgba(0,0,0,0.95), 0 3px 5px rgba(0,0,0,0.9); }
+    .it { font-style: italic; }
+    .gold { color: #ffc23a; }
+    .red { color: #ff3b3b; }
+    .back { position: absolute; left: -100px; right: -100px; top: -70px; bottom: -70px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0) 72%); }
+    .rel { position: relative; }
+    .seg { position: absolute; top: 0; width: 120px; height: 12px; border-radius: 6px; background: rgba(255,255,255,0.32); overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+    .fill { position: absolute; inset: 0; background: #ff3b3b; transform-origin: 0% 50%; }
+    .chip { position: absolute; left: 130px; display: flex; align-items: center; gap: 14px; padding: 10px 26px 4px 16px; background: #f2efe6;
+      border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.85); font-family: "League Gothic"; font-size: 84px; line-height: 1; color: #1a1a1a; text-transform: uppercase; }
+    .bib { position: absolute; width: 130px; padding: 10px 0 2px; background: #f2efe6; border: 5px solid #1a1a1a; border-radius: 10px; text-align: center;
+      font-family: "League Gothic"; font-size: 96px; line-height: 1; color: #d11f24; box-shadow: 0 8px 20px rgba(0,0,0,0.7); }
+  </style>
+  <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920">
+
+    <!-- viñeta y degradado inferior (toda la pieza) -->
+    <div id="oVig" class="clip full" data-start="0" data-duration="59.75" data-track-index="0"
+      style="background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%), linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.45) 64%, rgba(0,0,0,0.15) 100%);"></div>
+
+    <!-- GANCHO 0–2,6 s: título desde el fotograma 0 + las velas del 30 brillan -->
+    <div id="oGlow" class="clip full" data-start="0" data-duration="2.62" data-track-index="1" data-layout-ignore
+      style="background: radial-gradient(ellipse 260px 160px at 605px 860px, rgba(255,180,70,0.55) 0px, rgba(255,150,50,0.18) 140px, rgba(255,150,50,0) 260px); mix-blend-mode: screen;"></div>
+    <div id="oHook" class="clip t" data-start="0" data-duration="2.62" data-track-index="2" style="top: 1138px;">
+      <div id="oHookIn" class="rel">
+        <div class="back"></div>
+        <div class="lg rel" style="font-size: 116px;">Antes de los <span id="oHook30" class="red" style="display:inline-block;">30</span></div>
+      </div>
+    </div>
+    <div id="oRed" class="clip full" data-start="5.92" data-duration="0.5" data-track-index="4" style="background:#ff1e1e; opacity:0;"></div>
+
+    <!-- barra de progreso de las 6 lecciones (como las historias): cada tramo se llena durante su lección -->
+    <div id="oProg" class="clip full" data-start="4.98" data-duration="54.77" data-track-index="1">
+      <div id="oProgIn" style="position:absolute; left:140px; top:296px; width:800px; height:12px;">
+        <div class="seg" style="left:0px;"><div id="oF1" class="fill"></div></div>
+        <div class="seg" style="left:136px;"><div id="oF2" class="fill"></div></div>
+        <div class="seg" style="left:272px;"><div id="oF3" class="fill"></div></div>
+        <div class="seg" style="left:408px;"><div id="oF4" class="fill"></div></div>
+        <div class="seg" style="left:544px;"><div id="oF5" class="fill"></div></div>
+        <div id="oS6" class="seg" style="left:680px; box-shadow: 0 0 0 3px #ff3b3b, 0 2px 8px rgba(0,0,0,0.8);"><div id="oF6" class="fill"></div></div>
+      </div>
+    </div>
+
+    <!-- 1: ni tu jefe, ni tu pareja, ni un golpe de suerte — X sobre cada silueta -->
+    <svg id="oX" class="clip full" data-start="9.64" data-duration="3.68" data-track-index="2" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-ignore>
+      <g id="oX1" stroke="#ff2a2a" stroke-width="20" stroke-linecap="round"><line x1="500" y1="560" x2="620" y2="680" /><line x1="620" y1="560" x2="500" y2="680" /></g>
+      <g id="oX2" stroke="#ff2a2a" stroke-width="20" stroke-linecap="round"><line x1="700" y1="560" x2="820" y2="680" /><line x1="820" y1="560" x2="700" y2="680" /></g>
+      <g id="oX3" stroke="#ff2a2a" stroke-width="20" stroke-linecap="round"><line x1="850" y1="580" x2="960" y2="690" /><line x1="960" y1="580" x2="850" y2="690" /></g>
+    </svg>
+
+    <!-- 3: dormir, moverte, comer bien — una casilla por viñeta -->
+    <div id="oChk" class="clip full" data-start="26.34" data-duration="4.98" data-track-index="2">
+      <div id="oC1" class="chip" style="top:350px;"><svg width="58" height="58" viewBox="0 0 58 58" data-layout-ignore><rect x="2" y="2" width="54" height="54" rx="10" fill="#d11f24" /><polyline points="13,30 25,42 46,17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg>dormir</div>
+      <div id="oC2" class="chip" style="top:830px;"><svg width="58" height="58" viewBox="0 0 58 58" data-layout-ignore><rect x="2" y="2" width="54" height="54" rx="10" fill="#d11f24" /><polyline points="13,30 25,42 46,17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg>moverte</div>
+      <div id="oC3" class="chip" style="top:990px;"><svg width="58" height="58" viewBox="0 0 58 58" data-layout-ignore><rect x="2" y="2" width="54" height="54" rx="10" fill="#d11f24" /><polyline points="13,30 25,42 46,17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg>comer bien</div>
+    </div>
+
+    <!-- 4: la moneda en la hucha y el NO -->
+    <div id="oCoin" class="clip full" data-start="32.5" data-duration="1.6" data-track-index="2">
+      <div id="oCoinIn" class="lg gold" style="position:absolute; left:700px; top:640px; width:200px; text-align:center; font-size:110px;">+1 €</div>
+    </div>
+    <div id="oNo" class="clip t" data-start="37.62" data-duration="0.7" data-track-index="2" style="top: 960px;">
+      <div id="oNoIn" class="rel"><div class="back"></div><div class="lg red rel" style="font-size: 300px;">no.</div></div>
+    </div>
+
+    <!-- 6: no llegas TARDE a nada (tachado) -->
+    <div id="oTarde" class="clip t" data-start="49.36" data-duration="1.62" data-track-index="2" style="top: 930px;">
+      <div id="oTardeIn" class="rel">
+        <div class="back"></div>
+        <div id="oTa1" class="nr it rel" style="font-size: 56px;">no llegas</div>
+        <div class="rel" style="display:inline-block;">
+          <div id="oTa2" class="lg rel" style="font-size: 200px;">tarde</div>
+          <div id="oTaLine" style="position:absolute; left:-20px; right:-20px; top:84px; height:16px; background:#ff3b3b; transform-origin: 0% 50%; box-shadow: 0 0 18px rgba(255,40,40,0.8);"></div>
+        </div>
+        <div id="oTa3" class="nr it rel" style="font-size: 56px;">a nada.</div>
+      </div>
+    </div>
+    <!-- 6: dorsales 30 / 40 / 50 -->
+    <div id="oBibs" class="clip full" data-start="50.98" data-duration="3.54" data-track-index="2">
+      <div id="oB1" class="bib" style="left:205px; top:700px;">30</div>
+      <div id="oB2" class="bib" style="left:570px; top:740px;">40</div>
+      <div id="oB3" class="bib" style="left:780px; top:790px;">50</div>
+    </div>
+
+    <!-- final: guárdalo -->
+    <div id="oSave" class="clip full" data-start="57.88" data-duration="1.87" data-track-index="2">
+      <div id="oSaveIn" style="position:absolute; left:130px; top:420px; display:flex; align-items:center; gap:18px;">
+        <svg width="70" height="92" viewBox="0 0 70 92" data-layout-ignore><path d="M 6 4 H 64 V 88 L 35 66 L 6 88 Z" fill="#ffc23a" stroke="#1a1a1a" stroke-width="5" stroke-linejoin="round" /></svg>
+        <div class="lg gold" style="font-size: 96px;">guárdalo</div>
+      </div>
+    </div>
+
+    <!-- destellos de tarjeta y de los cortes -->
+    <div id="oFlC" class="clip full" data-start="6.74" data-duration="0.3" data-track-index="4" style="background:#fff; opacity:0;"></div>
+    <div id="oFlC2" class="clip full" data-start="15.80" data-duration="0.3" data-track-index="4" style="background:#fff; opacity:0;"></div>
+    <div id="oFlC3" class="clip full" data-start="22.94" data-duration="0.3" data-track-index="4" style="background:#fff; opacity:0;"></div>
+    <div id="oFlC4" class="clip full" data-start="31.30" data-duration="0.3" data-track-index="4" style="background:#fff; opacity:0;"></div>
+    <div id="oFlC5" class="clip full" data-start="38.30" data-duration="0.3" data-track-index="4" style="background:#fff; opacity:0;"></div>
+    <div id="oFl6" class="clip full" data-start="47.94" data-duration="0.4" data-track-index="4" style="background:#fff; opacity:0;"></div>
+    <div id="oFl7" class="clip full" data-start="49.32" data-duration="0.4" data-track-index="4" style="background:#fff3d6; opacity:0;"></div>
+    <div id="oFl8" class="clip full" data-start="57.84" data-duration="0.4" data-track-index="4" style="background:#fff3d6; opacity:0;"></div>
+    <div id="oGl1" class="clip full" data-start="26.22" data-duration="0.26" data-track-index="4" style="opacity:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0 3px, transparent 3px 7px), linear-gradient(180deg, transparent 30%, rgba(255,30,30,0.35) 30% 37%, transparent 37% 62%, rgba(0,200,255,0.22) 62% 66%, transparent 66%);"></div>
+    <div id="oGl2" class="clip full" data-start="42.96" data-duration="0.26" data-track-index="4" style="opacity:0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.4) 0 3px, transparent 3px 7px), linear-gradient(180deg, transparent 18%, rgba(255,30,30,0.35) 18% 25%, transparent 25% 70%, rgba(0,200,255,0.25) 70% 74%, transparent 74%);"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // gancho: las velas laten, «30» golpea con «treinta»; el título sale justo antes del corte
+    tl.fromTo("#oGlow", { opacity: 0.6 }, { keyframes: [{ opacity: 1 }, { opacity: 0.7 }, { opacity: 1 }, { opacity: 0.8 }], duration: 2.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#oHook30", { scale: 1.5, transformOrigin: "0% 80%" }, { scale: 1, duration: 0.28, ease: "expo.out", transformOrigin: "0% 80%", immediateRender: false }, 0.6);
+    tl.fromTo("#oHookIn", { opacity: 1, filter: "blur(0px)", y: 0 }, { opacity: 0, filter: "blur(10px)", y: -40, duration: 0.12, ease: "power3.in", immediateRender: false }, 2.48);
+    tl.fromTo("#oRed", { opacity: 0 }, { opacity: 0.35, duration: 0.06, ease: "power2.in" }, 5.92); tl.to("#oRed", { opacity: 0, duration: 0.4, ease: "power2.out" }, 5.98);
+    // barra: aparece con el reloj de arena (el 6 parpadea en rojo), se esconde en cada tarjeta y cada tramo se llena en su lección
+    tl.fromTo("#oProgIn", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 4.98);
+    for (let n = 1; n <= 6; n++) tl.set("#oF" + n, { scaleX: 0 }, 0);
+    [5.2, 5.5, 5.96, 6.3].forEach((t, i) => tl.set("#oS6", { opacity: i % 2 ? 1 : 0.35 }, t));
+    const LES = [[6.76, 7.64, 15.82], [15.82, 16.80, 22.96], [22.96, 24.04, 31.32], [31.32, 32.34, 38.32], [38.32, 39.44, 47.98], [47.98, 49.36, 59.75]];
+    LES.forEach(([card, a, b], i) => {
+      const n = i + 1;
+      tl.set("#oProgIn", { opacity: 0 }, card);
+      tl.set("#oProgIn", { opacity: 1 }, a);
+      if (n > 1) tl.set("#oF" + (n - 1), { scaleX: 1, backgroundColor: "#f2f2f2" }, a);
+      tl.fromTo("#oF" + n, { scaleX: 0 }, { scaleX: 1, duration: b - a, ease: "none", immediateRender: false }, a);
+    });
+    // X sobre jefe, pareja y suerte
+    [["#oX1", 9.94], ["#oX2", 10.9], ["#oX3", 12.54]].forEach(([id, t]) => tl.fromTo(id, { scale: 2, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.16, ease: "expo.out" }, t));
+    // casillas de la 3
+    [["#oC1", 26.36], ["#oC2", 27.6], ["#oC3", 28.28]].forEach(([id, t]) => tl.fromTo(id, { x: -60, opacity: 0, scale: 1.2 }, { x: 0, opacity: 1, scale: 1, duration: 0.2, ease: "back.out(1.8)" }, t));
+    // +1 € y NO
+    tl.fromTo("#oCoinIn", { y: 40, opacity: 0, scale: 0.6 }, { y: -60, opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 32.5);
+    tl.to("#oCoinIn", { opacity: 0, y: -110, duration: 0.4, ease: "power2.in" }, 33.6);
+    tl.fromTo("#oNoIn", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "expo.out" }, 37.64);
+    tl.fromTo("#oNoIn", { x: 0 }, { keyframes: [{ x: 18 }, { x: -16 }, { x: 8 }, { x: 0 }], duration: 0.12, ease: "steps(1)", immediateRender: false }, 37.84);
+    // TARDE tachado
+    tl.fromTo("#oTardeIn", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.18, ease: "expo.out" }, 49.36);
+    tl.set("#oTa3", { opacity: 0 }, 0);
+    tl.fromTo("#oTaLine", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, 50.2);
+    tl.fromTo("#oTa3", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", immediateRender: false }, 50.38);
+    // dorsales 30 / 40 / 50
+    [["#oB1", 51.94], ["#oB2", 52.92], ["#oB3", 53.94]].forEach(([id, t]) => { tl.set(id, { opacity: 0 }, 50.98); tl.fromTo(id, { scale: 0, rotation: -14, opacity: 1 }, { scale: 1, rotation: -4, duration: 0.3, ease: "back.out(2)", immediateRender: false }, t); });
+    // guárdalo
+    tl.fromTo("#oSaveIn", { scale: 0, opacity: 0, transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.8)", transformOrigin: "0% 50%" }, 58.0);
+    // destellos y glitches
+    [["#oFlC", 6.74, 0.5], ["#oFlC2", 15.80, 0.5], ["#oFlC3", 22.94, 0.5], ["#oFlC4", 31.30, 0.5], ["#oFlC5", 38.30, 0.5], ["#oFl6", 47.94, 0.8], ["#oFl7", 49.32, 0.6], ["#oFl8", 57.84, 0.7]].forEach(([id, t, o]) => {
+      tl.fromTo(id, { opacity: 0 }, { opacity: o, duration: 0.05, ease: "power2.in" }, t); tl.to(id, { opacity: 0, duration: 0.22, ease: "power2.out" }, t + 0.05);
+    });
+    [["#oGl1", 26.22], ["#oGl2", 42.96]].forEach(([id, t]) => {
+      tl.set(id, { opacity: 1 }, t); tl.set(id, { opacity: 0.2 }, t + 0.07); tl.set(id, { opacity: 0.9 }, t + 0.12); tl.set(id, { opacity: 0 }, t + 0.2);
+    });
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>
